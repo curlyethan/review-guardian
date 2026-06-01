@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#047857"/>
-      <stop offset="100%" stop-color="#065f46"/>
-    </linearGradient>
-  </defs>
-  <!-- Background circle -->
-  <circle cx="50" cy="50" r="50" fill="url(#bg)"/>
-  <!-- Shield body -->
-  <path d="M50 14 L75 24 L75 50 Q75 68 50 80 Q25 68 25 50 L25 24 Z"
-        fill="#ffffff" opacity="0.97"/>
-  <!-- Magnifier glass circle -->
-  <circle cx="45" cy="45" r="11" fill="none" stroke="#047857" stroke-width="5"/>
-  <!-- Magnifier handle -->
-  <line x1="53" y1="53" x2="65" y2="65" stroke="#047857" stroke-width="5" stroke-linecap="round"/>
-  <!-- Highlight lens glare -->
-  <circle cx="41" cy="41" r="3" fill="#ffffff" opacity="0.45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Review Guardian shield">
+  <!-- Variant A "clean": flat solid emerald shield + bold white centered tick. No magnifier, no gradient. -->
+  <path fill="#047857"
+        d="M50 8.6
+           C 50 8.6, 71.9 16.4, 82.8 19.1
+           C 85.2 19.7, 86.3 21.1, 86.3 23.4
+           C 86.3 49.2, 83.6 72.7, 68.8 86.7
+           C 62.9 92.2, 56.6 95.7, 50 97.7
+           C 43.4 95.7, 37.1 92.2, 31.3 86.7
+           C 16.4 72.7, 13.7 49.2, 13.7 23.4
+           C 13.7 21.1, 14.8 19.7, 17.2 19.1
+           C 28.1 16.4, 50 8.6, 50 8.6 Z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"
+        d="M34.4 52.3 L45.3 63.6 L67.2 40.2"/>
 </svg>

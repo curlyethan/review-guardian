@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Review Guardian logo">
+  <!--
+    Review Guardian master glyph (Variant A "clean").
+    Flat solid emerald shield (#047857) + bold rounded-cap white centered
+    Trustpilot-style tick. No gradient, no magnifier. Family match to Cookie
+    Guardian: flat single-fill rounded Material shield.
+  -->
+  <!-- Shield silhouette: flat solid emerald, rounded crest -->
+  <path fill="#047857"
+        d="M64 11
+           C 64 11, 92 21, 106 24.5
+           C 109 25.2, 110.5 27, 110.5 30
+           C 110.5 63, 107 93, 88 111
+           C 80.5 118, 72.5 122.5, 64 125
+           C 55.5 122.5, 47.5 118, 40 111
+           C 21 93, 17.5 63, 17.5 30
+           C 17.5 27, 19 25.2, 22 24.5
+           C 36 21, 64 11, 64 11 Z"/>
+
+  <!-- Bold rounded-cap white centered tick -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"
+        d="M44 67 L58 81.5 L86 51.5"/>
+</svg>
