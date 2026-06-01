@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>why fakespot stopped working — and what fills the hole</title>
+    <meta name="description" content="Mozilla shut Fakespot down because the server-side AI didn't fit a model it could sustain. Review Guardian runs the same kind of AI on your laptop instead.">
+    <meta name="keywords" content="why fakespot stopped working, fakespot shutdown, fakespot replacement, on-device AI, Chrome 138 Prompt API, Gemini Nano, fake review detector">
+    <meta property="og:title" content="why fakespot stopped working — and what fills the hole">
+    <meta property="og:description" content="Mozilla shut Fakespot down because server-side AI inference broke the unit economics. Chrome 138 put the same kind of AI on-device for free. Here's what that means for shoppers.">
+    <meta property="og:url" content="https://curlyethan.github.io/review-guardian/why-fakespot-stopped-working.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://curlyethan.github.io/review-guardian/og/og-why-fakespot.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="why fakespot stopped working — and what fills the hole">
+    <meta name="twitter:description" content="Mozilla shut Fakespot down because server-side AI inference broke the unit economics. Chrome 138 put the same kind of AI on-device for free.">
+    <meta name="twitter:image" content="https://curlyethan.github.io/review-guardian/og/og-why-fakespot.png">
+    <link rel="canonical" href="https://curlyethan.github.io/review-guardian/why-fakespot-stopped-working.html">
+    <link rel="icon" type="image/png" href="icons/icon-48.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary:       #047857;
+            --primary-deep:  #065f46;
+            --primary-bg:    #ecfdf5;
+            --ink:           #0a1f1a;
+            --ink-soft:      #4b5e58;
+            --paper:         #ffffff;
+            --paper-soft:    #f8faf9;
+            --border:        #d1ddd8;
+            --success:       #16a34a;
+            --warning:       #d97706;
+            --danger:        #b91c1c;
+            --shadow-card:   0 10px 24px rgba(4,120,87,0.06);
+            --shadow-cta:    0 10px 28px rgba(4,120,87,0.35);
+            --font-sans:     'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-mono:     ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            color: var(--ink);
+            background: linear-gradient(180deg, var(--primary-bg) 0%, var(--paper) 60%);
+            min-height: 100vh;
+        }
+
+        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                transform: none !important;
+            }
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 20px;
+            font-weight: 700;
+            z-index: 999;
+            border-radius: 6px;
+        }
+        .skip-link:focus { left: 12px; top: 12px; }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .top-nav {
+            margin-bottom: 24px;
+            font-size: 0.9em;
+        }
+        .top-nav a {
+            color: var(--ink-soft);
+            text-decoration: none;
+        }
+        .top-nav a:hover { color: var(--primary); }
+
+        .hero { padding: 40px 0 20px; }
+
+        h1 {
+            font-family: var(--font-sans);
+            font-size: 2.4em;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            color: var(--ink);
+            line-height: 1.2;
+            text-transform: lowercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1em;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+            line-height: 1.65;
+        }
+
+        .hero-subtitle strong { color: var(--ink); }
+        .hero-subtitle em { color: var(--ink); font-style: italic; }
+        .hero-subtitle a { color: var(--primary); text-decoration: none; }
+        .hero-subtitle a:hover { text-decoration: underline; }
+
+        .updated-stamp {
+            font-size: 0.9em;
+            color: var(--ink-soft);
+            margin-bottom: 12px;
+        }
+        .updated-stamp time { color: var(--primary); font-weight: 600; }
+
+        .tldr {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin: 28px 0 8px;
+            box-shadow: var(--shadow-card);
+        }
+        .tldr p { margin-bottom: 10px; }
+        .tldr p:last-child { margin-bottom: 0; }
+        .tldr strong { color: var(--primary-deep); }
+
+        section { margin: 48px 0; }
+
+        h2 {
+            font-size: 1.7em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 26px;
+            background: linear-gradient(to bottom, var(--primary), var(--success));
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            color: var(--primary-deep);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            margin-top: 24px;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+
+        section p strong { color: var(--ink); }
+        section p em { color: var(--ink); font-style: italic; }
+
+        a { color: var(--primary); }
+        a:hover { color: var(--primary-deep); }
+
+        ul.timeline {
+            list-style: none;
+            padding-left: 0;
+            margin: 18px 0;
+        }
+        ul.timeline li {
+            color: var(--ink-soft);
+            padding: 10px 0 10px 28px;
+            border-left: 2px solid rgba(4, 120, 87, 0.22);
+            margin-left: 6px;
+            position: relative;
+        }
+        ul.timeline li::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 16px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--paper);
+        }
+        ul.timeline li strong { color: var(--ink); }
+        ul.timeline li.approx::before { background: var(--warning); }
+
+        ul.bullets {
+            color: var(--ink-soft);
+            padding-left: 22px;
+            margin: 12px 0 18px;
+        }
+        ul.bullets li {
+            margin-bottom: 10px;
+            padding-left: 4px;
+        }
+        ul.bullets li strong { color: var(--ink); }
+
+        pre {
+            background: #f3f7f5;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            line-height: 1.55;
+            margin: 14px 0 18px;
+        }
+        pre code {
+            color: var(--ink);
+            font-family: var(--font-mono);
+            background: transparent;
+            padding: 0;
+        }
+        code {
+            background: rgba(4, 120, 87, 0.08);
+            color: var(--primary-deep);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--primary);
+            background: var(--primary-bg);
+            padding: 14px 18px;
+            margin: 16px 0;
+            color: var(--ink);
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        blockquote cite {
+            display: block;
+            color: var(--ink-soft);
+            font-style: normal;
+            font-size: 0.88em;
+            margin-top: 8px;
+        }
+        blockquote cite a { text-decoration: none; }
+        blockquote cite a:hover { text-decoration: underline; }
+
+        .callout {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            border-left: 3px solid var(--primary);
+            margin: 24px 0;
+            box-shadow: var(--shadow-card);
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout strong { color: var(--primary-deep); }
+
+        .qa {
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 16px 0;
+        }
+        .qa h3 {
+            color: var(--ink);
+            margin-top: 0;
+            font-size: 1.08em;
+            font-weight: 700;
+        }
+        .qa h3::before {
+            content: 'Q. ';
+            color: var(--primary);
+            font-weight: 800;
+        }
+        .qa p { margin-bottom: 0; }
+        .qa p::before {
+            content: 'A. ';
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 28px 0 8px;
+        }
+        .cta {
+            display: inline-block;
+            padding: 14px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1em;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+        .cta-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-cta);
+        }
+        .cta-primary:hover {
+            background: var(--primary-deep);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(4,120,87,0.42);
+        }
+        .cta-secondary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        .cta-secondary:hover {
+            background: rgba(4,120,87,0.06);
+            color: var(--primary-deep);
+        }
+
+        ul.sources { list-style: none; padding-left: 0; }
+        ul.sources li {
+            margin-bottom: 10px;
+            color: var(--ink-soft);
+            padding-left: 18px;
+            position: relative;
+        }
+        ul.sources li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        ul.sources a { text-decoration: none; }
+        ul.sources a:hover { text-decoration: underline; }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 0.9em;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .footer-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.75em; letter-spacing: -0.5px; }
+            .hero-subtitle { font-size: 1em; }
+            h2 { font-size: 1.4em; }
+            pre { font-size: 0.82em; padding: 12px 14px; }
+            .callout, .qa, .tldr { padding: 16px 18px; }
+            .cta { display: block; text-align: center; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "why fakespot stopped working — and what fills the hole",
+        "datePublished": "2026-05-21",
+        "dateModified": "2026-05-21",
+        "author": {
+            "@type": "Organization",
+            "name": "Review Guardian",
+            "url": "https://curlyethan.github.io/review-guardian/"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Review Guardian",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://curlyethan.github.io/review-guardian/icons/icon128.png"
+            }
+        },
+        "image": "https://curlyethan.github.io/review-guardian/og/og-why-fakespot.png",
+        "mainEntityOfPage": "https://curlyethan.github.io/review-guardian/why-fakespot-stopped-working.html",
+        "description": "Mozilla shut Fakespot down on 1 July 2025 because the server-side AI didn't fit a model it could sustain. Chrome 138 shipped the Prompt API in 2025, putting Gemini Nano on-device at $0 marginal cost.",
+        "about": [
+            {"@type": "Thing", "name": "Fakespot"},
+            {"@type": "Thing", "name": "On-device AI"},
+            {"@type": "Thing", "name": "Chrome Prompt API"}
+        ],
+        "keywords": "Fakespot shutdown, on-device AI, Chrome 138 Prompt API, Gemini Nano, fake review detector, Review Guardian"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Review Guardian",
+        "url": "https://curlyethan.github.io/review-guardian/",
+        "logo": "https://curlyethan.github.io/review-guardian/icons/icon128.png",
+        "description": "On-device AI Amazon review checker. The Fakespot alternative that runs on your laptop, not someone else's server."
+    }
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="container">
+        <nav class="top-nav"><a href="index.html">← review guardian home</a></nav>
+
+        <main id="main">
+        <header class="hero">
+            <h1>why fakespot stopped working — and what fills the hole</h1>
+            <p class="hero-subtitle">On <strong>1 July 2025</strong>, Mozilla shut Fakespot down. The official reason, in <a href="https://blog.mozilla.org/en/mozilla/building-whats-next/">Mozilla's own 2025-05-22 announcement</a>, was that the product <em>"didn't fit a model we could sustain."</em> Days later, the browser extension was gone and the website redirected to a goodbye page. This is the longer answer: what actually broke, why on-device AI is the part of the story Mozilla's blog post left out, and what fills the hole now.</p>
+            <p class="updated-stamp"><time datetime="2026-05-21">Last updated: 21 May 2026</time></p>
+        </header>
+
+        <div class="tldr">
+            <p><strong>TL;DR.</strong> Fakespot's fake-review detection ran server-side, which meant Mozilla paid for every review their users scanned. At consumer scale, that bill is roughly <strong>$10.50 per active user per month</strong> in inference costs alone. The unit economics don't close at a free price point — and a paid one shrinks the addressable market to the slice of shoppers willing to pay for a review-checker, which isn't most of them. So Mozilla pulled the plug.</p>
+            <p>Chrome 138 changed the math. As of Q1 2026, Chrome ships a browser-native <strong>Prompt API</strong> that gives extensions free access to Google's on-device <strong>Gemini Nano</strong> model. The AI now runs on the user's laptop, not the developer's server. Marginal cost: <strong>$0</strong>. <a href="index.html">Review Guardian</a> is what Fakespot's replacement looks like when the inference economics finally work.</p>
+        </div>
+
+        <section>
+            <h2>The shutdown — what happened, and when</h2>
+            <p>Fakespot's ending wasn't a surprise to anyone watching closely, but it was a surprise to most of its users. Mozilla had acquired the company in 2023 with the explicit pitch that AI plus Mozilla's privacy posture could finally give online shoppers a trustworthy review-quality signal. Two years later, the model that did the detection — and the model in the financial sense — both stopped working.</p>
+            <p>The timeline, anchored to events that mattered for end users:</p>
+            <ul class="timeline">
+                <li><strong>May 2016</strong> — Fakespot launches as an independent product. Saoud Khalifah founds the company on the premise that machine learning can flag manipulated reviews on Amazon, Walmart, eBay, Best Buy and other large marketplaces. Free browser extension, free website grader, server-side scoring.</li>
+                <li><strong>2017–2022</strong> — Fakespot grows steadily, attracting press coverage every time Amazon's review-manipulation problem makes the news. The user base climbs into the millions on Chrome and Firefox combined. Server-side scoring remains the architectural fact.</li>
+                <li><strong>May 2023</strong> — Mozilla acquires Fakespot. The announcement frames the deal as a values match: AI-driven review checking layered onto Mozilla's privacy stance, with Review Checker rolled out as an opt-in Firefox feature shortly after.</li>
+                <li><strong>22 May 2025</strong> — Mozilla publishes <a href="https://blog.mozilla.org/en/mozilla/building-whats-next/">"Investing in what moves the internet forward"</a> on its corporate blog. Buried in the post is the announcement that Fakespot will shut down on 1 July 2025. The blog states bluntly: <em>"While the idea resonated, it didn't fit a model we could sustain."</em></li>
+                <li><strong>1 July 2025</strong> — Fakespot servers go dark. The browser extension stops scoring. The website redirects to a farewell notice. Review Checker is removed from Firefox in the same release cycle.</li>
+                <li class="approx"><strong>Late 2025</strong> — A scattered set of replacement extensions appears on the Chrome Web Store — Savinoo, ReviewShield, SureVett, RateBud, FakeFind, Null Fake — most of them small solo-maintainer projects, each running its own server-side inference stack. None of them inherit Fakespot's user base. <span class="approx">(install counts confirmed via Chrome Web Store listings)</span></li>
+                <li><strong>Q1 2026</strong> — Chrome 138 ships the <a href="https://developer.chrome.com/docs/ai/prompt-api">Prompt API for extensions</a>, exposing Google's on-device Gemini Nano model to any installed extension with the right manifest permissions. The model downloads once, runs locally on subsequent calls, and costs the developer nothing per request.</li>
+                <li><strong>May 2026</strong> — Review Guardian launches as the first MV3 Chrome extension to use Chrome's on-device Prompt API for Amazon review grading. The architecture Fakespot couldn't afford is now the architecture you ship by default.</li>
+            </ul>
+            <p>None of this was sudden. The economics had been straining for years; the platform unlock arrived a few months after the product was put out of its misery. The gap between the shutdown and the unlock is roughly six months — short enough that a single well-positioned successor can still inherit the post-Fakespot search traffic before users settle on a long-tail of inferior replacements.</p>
+        </section>
+
+        <section>
+            <h2>What Mozilla actually said</h2>
+            <p>It is worth quoting the source directly because so much subsequent press coverage paraphrased it badly. The relevant passage from Mozilla's 22 May 2025 announcement reads:</p>
+            <blockquote>
+                We acquired Fakespot in 2023 to help people navigate unreliable product reviews using AI and privacy-first tech. While the idea resonated, it didn't fit a model we could sustain.
+                <cite>— Mozilla, <a href="https://blog.mozilla.org/en/mozilla/building-whats-next/">Investing in what moves the internet forward</a> (22 May 2025)</cite>
+            </blockquote>
+            <p>Three things are worth pulling out of those two sentences.</p>
+            <p><strong>First, "the idea resonated."</strong> Mozilla is explicitly saying user demand was not the problem. People liked Fakespot. People used Fakespot. The shutdown is not a "nobody wanted it" verdict; it is a "we couldn't afford to keep giving it to them" verdict. That distinction matters because it shapes what kind of replacement is viable. A replacement that fails for the same reason — server-side inference at consumer scale — will hit the same wall. A replacement that solves the economic constraint can pick up the demand that resonated.</p>
+            <p><strong>Second, "didn't fit a model we could sustain."</strong> Mozilla doesn't say "model" lightly. The word is doing double duty: it gestures at the AI model (the thing that scored reviews) and at the business model (the thing that paid for the AI model to run). The two collapsed into each other. The cost of running the AI model was the business model problem. Larger AI vendors with deeper pockets — OpenAI, Anthropic, Google — might absorb that bill as a strategic loss-leader. Mozilla, a 1,000-person foundation funded primarily by a search-engine deal that has been under regulatory pressure, can't.</p>
+            <p><strong>Third, "privacy-first tech."</strong> The acquisition pitch foregrounded privacy. But the shutdown reason is economic, not privacy-related. Read carefully, the post is not saying privacy was incompatible with the product; it is saying the price of doing the privacy-respecting version of the product was too high. That is a much more interesting failure mode, because it has a fix. The fix is moving the inference out of the data centre and onto the user's device — which was not technically feasible in 2023 when Mozilla acquired Fakespot, and is technically feasible in 2026 because of Chrome 138.</p>
+            <p>The honest version of Mozilla's farewell sentence, if it had been written in 2026 instead of 2025, would have been: <em>"We acquired Fakespot in 2023 to help people navigate unreliable product reviews using AI and privacy-first tech. The unit economics didn't work — but they would now."</em> Mozilla didn't write that sentence because writing it would have been an implicit endorsement of a competitor strategy. The replacement category got to write it instead.</p>
+        </section>
+
+        <section>
+            <h2>The economic reality — why server-side review AI doesn't pay</h2>
+            <p>To understand the shape of the problem, work the numbers Fakespot would have been running. A typical Amazon product page carries 50–500 reviews. Scoring it well — separating recycled language from genuine experience, weighting verified-purchase signals, modelling reviewer histories — needs more than keyword matching; it needs a real language model with enough context to read sentences in their setting.</p>
+
+            <h3>How much does inference actually cost?</h3>
+            <p>Use 2025 commercial pricing as a baseline. A general-purpose large language model from a major provider charges roughly <strong>$3.00 per million input tokens</strong> and <strong>$15.00 per million output tokens</strong> at the mid-tier rate, with cheaper "lite" tiers in the $0.50–$2.00 range when you are willing to accept lower accuracy. Reviews are short — call it 150 tokens per review on average — but a useful scoring pass also needs the prompt scaffolding (instructions, examples, schema enforcement) which adds another 1,000–2,000 tokens of input per call.</p>
+            <p>Score a single Amazon product page with 100 reviews:</p>
+            <pre><code>100 reviews × 150 tokens         = 15,000 input tokens (reviews)
+                                 +  2,000 input tokens (prompt scaffolding)
+                                 = 17,000 input tokens
+
+Per page cost (mid-tier model):
+  17,000 input  × $3.00/1M       = $0.051
+  ~500 output  × $15.00/1M       = $0.008
+  -----------------------------------
+                                  ≈ $0.06 per product-page scoring</code></pre>
+            <p>Six cents per page. Sounds trivial. The catch is multiplication.</p>
+
+            <h3>Multiplied across an active user base</h3>
+            <p>An engaged Fakespot-style user does not score one product page per month. They score every product they are seriously considering buying, plus most of the ones they were curious about, plus the ones a friend linked them. Realistic numbers from the industry: 5 to 10 product-page scorings per user per active day. Active days per month: 15 to 20. Combine the medians:</p>
+            <pre><code>Active user, monthly:
+  ~7 product-pages/day × ~17 active days     = ~119 scorings/month
+  119 × $0.06                                ≈ $7.14 per active user / month
+
+…before you add:
+  + retries on parse failures               (+10–15%)
+  + re-scoring as reviews accumulate        (+10–20%)
+  + sponsored-content / shipping-quality
+    sub-prompts                             (+10–20%)
+  -------------------------------------------
+                                            ≈ $9–$11 / user / month</code></pre>
+            <p>Call it <strong>$10.50 per active user per month</strong> as a round midpoint. That is the unit-cost wall Fakespot was hitting before payroll, hosting, support, fraud, billing, or compliance — pure inference. At 10 million users (a figure widely cited in industry coverage, though never published by Mozilla and therefore left here as a directional rather than primary-sourced number), monthly inference alone would have been $100M+. Even at one-tenth that user base, the bill is $10M a month.</p>
+            <p>Mozilla's entire annual operating budget across all programmes is in the hundreds of millions of dollars. The Fakespot inference bill alone — let alone a viable price-elastic business growing it — would have consumed a non-trivial fraction of that. It is not surprising that the strategic review concluded the line item couldn't be sustained. Any honest spreadsheet showed the same.</p>
+
+            <h3>Why "just charge users" doesn't fix it</h3>
+            <p>The obvious counter is to switch to a paid model. Charge $9.99 per month for the deep-AI tier, recover the inference cost, keep going. Three things break this in practice.</p>
+            <p><strong>First, the conversion ceiling.</strong> Browser-extension freemium conversions cluster in the 1–5% range. Cookie Guardian, a privacy extension serving a similarly engaged audience, runs at roughly 11.5% — and that is considered an outlier. Even at an optimistic 5%, you need 20 free users to fund one paying user's inference. The free users' inference costs are still real. The arithmetic only closes if the paid tier price is high enough to cover the free tier's bill — which pushes the price out of the impulse-purchase band that browser-extension freemium relies on.</p>
+            <p><strong>Second, the price-anchor problem.</strong> Fakespot had been free for the better part of a decade. Asking the legacy user base to start paying for a service they had associated with $0 is a brutal conversion. The natural reaction is to switch to a free competitor — and switching costs are zero, because it is a browser extension. Anyone who can solve the unit economics differently can offer the same product at the original price.</p>
+            <p><strong>Third, the strategic-fit problem.</strong> Mozilla is, fundamentally, a browser company. Running an unprofitable AI inference operation as a side business, at a moment when the company is restructuring around Firefox and AI partnerships, is exactly the kind of line item a strategic review kills. The blog post is candid about this: <em>"didn't fit a model we could sustain."</em> The word "fit" is doing as much work as the word "sustain". Even if Mozilla could have made the maths close eventually, it wasn't the company they wanted to be running.</p>
+            <p>The pattern is general. <strong>Server-side AI for consumer free-tier products has a structural unit-economics ceiling</strong>, and it bites the moment usage scales past curiosity. Mozilla hit the ceiling at the moment they had to choose between subsidising it at scale and shutting it down. They chose the second option, which is the rational choice if no alternative architecture exists. By 2025, no alternative architecture existed at production quality.</p>
+        </section>
+
+        <section>
+            <h2>The Chrome 138 unlock — what changed in early 2026</h2>
+            <p>Chrome 138 shipped a feature called the <a href="https://developer.chrome.com/docs/ai/prompt-api">Prompt API</a>, exposed first to extensions and progressively to web pages. The Prompt API gives any extension with the right manifest permissions the ability to send a natural-language prompt to a small language model — Google's Gemini Nano — running entirely on the user's device. The model is downloaded once, cached on disk, and runs locally from then on. As Chrome's own documentation explains, <em>"The network requirement is only for the initial download of the model. Subsequent use of the model does not require a network connection."</em></p>
+            <p>The shift is architecturally simple and economically enormous. The same review-scoring workload that cost Mozilla $0.06 per product-page on a hosted model now costs <strong>$0 per product-page</strong> for the developer of the extension — because the developer is no longer paying for the compute. The user's laptop is doing the work. Marginal inference cost: zero. The wall Fakespot ran into stops existing.</p>
+
+            <h3>What the developer actually pays for instead</h3>
+            <p>On-device AI is not free in the absolute sense. Three costs shift to different parties:</p>
+            <ul class="bullets">
+                <li><strong>The user pays in compute.</strong> The Gemini Nano model is roughly a few hundred megabytes on disk, and inference uses the user's CPU/GPU for the duration of a call. On modern hardware (a 2022-or-later laptop) the latency is sub-second per review summary; on older hardware it can be several seconds. This is the actual tradeoff Review Guardian asks for: <em>"your laptop does the AI work — that's the trade for $0 server costs and zero data leaving your browser."</em> Most users accept the trade because they were already paying with their fans during a Zoom call.</li>
+                <li><strong>Google pays in model development.</strong> Gemini Nano didn't appear from nowhere — Google built it, trained it, optimised it for on-device deployment, and shipped it inside Chrome. Google's incentive is platform leverage: extensions and web apps that use Chrome-native AI are extensions and web apps that don't run on Safari or Firefox. From a developer perspective, the upshot is that the model is available, the API is documented, and the price is zero. The model lock-in is the price Google charges; for a Chrome-extension developer that lock-in is acceptable because Chrome is already 65%+ of desktop browser share.</li>
+                <li><strong>Chrome users pay in upgrade pressure.</strong> Chrome 138 is the floor. Users on Chrome 137 or earlier (or on a Chromium derivative that lags Chrome's release train) cannot run an extension that depends on the Prompt API. That is a real cost — but it is a cost that resolves itself, because Chrome auto-updates aggressively. By the time Review Guardian's listing is on the Chrome Web Store for a few months, Chrome 138 will be the floor for the vast majority of Chrome users, just as Chrome's auto-update history shows.</li>
+            </ul>
+
+            <h3>Why didn't Mozilla build this?</h3>
+            <p>Mozilla could not have shipped the Chrome 138 unlock for a simple reason: Mozilla doesn't ship Chrome. The Prompt API is a Chrome-specific implementation tied to Google's Gemini Nano weights, distributed through Chrome's update channels. Firefox's WebExtension API does not have an equivalent endpoint at the time of writing, and Mozilla's strategic focus in 2025–2026 is on its own AI partnerships and Firefox-native features — not on building a competing on-device-LLM stack that would duplicate Google's investment.</p>
+            <p>The honest summary is: <strong>Mozilla was holding the right idea at the wrong technical moment</strong>, on the wrong browser, and the moment passed before the moment arrived. The category had to be picked up by someone building on Chrome, after Chrome shipped the platform primitive Fakespot would have needed in 2023.</p>
+
+            <div class="callout">
+                <p><strong>The wider pattern.</strong> "Economic blocker just lifted" is a recurring shape for category resets. The cost curve for some load-bearing input falls below the price point at which the product can be free, and a category that died because of the previous cost curve becomes viable again — but only for a builder who shows up after the new curve is in place. Server-side AI inference at consumer scale was a wall. On-device AI inference at consumer scale is a doorway. Fakespot died at the wall. Review Guardian is built through the doorway.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>What fills the hole — the on-device AI replacement</h2>
+            <p>If you were a Fakespot user, the practical question is: what do I install now? The short answer is that no single replacement inherited Fakespot's user base. The longer answer is that the post-Fakespot landscape splits into three rough categories.</p>
+
+            <h3>1. Server-side AI extensions — same architecture, smaller team</h3>
+            <p>The largest visible group of replacements — Savinoo, SureVett, ReviewShield, RateBud, FakeFind, Null Fake — all run server-side AI inference on their own infrastructure. Architecturally they are smaller-budget Fakespots. Same model shape, fewer users, less press coverage. They are subject to the same unit-economics ceiling that ended Fakespot; the question is when their inference bill exceeds their willingness to subsidise it. Combined Chrome Web Store install counts across this category are well under 2,000 users at the time of writing — orders of magnitude below Fakespot's pre-shutdown scale.</p>
+            <p>From a shopper's perspective these are functional and most are free, at least for now. The privacy tradeoff is real: review text leaves your browser and is processed on their servers. If you're comfortable with that and the extension is still online when you read this, they work.</p>
+
+            <h3>2. Browser-native built-ins — narrower scope</h3>
+            <p>Chrome's own Shopping experience and Microsoft Edge's "Review Insights" both expose lightweight review-quality summaries on product pages. They are not architecturally similar to Fakespot — there is no separate trust grade, no per-review flagging, no whitelist UX, no manual deep-analyse trigger. They are integrated browser features designed for casual shoppers, not power-users. For the Fakespot workflow specifically (open the product, glance at the grade, decide whether to keep reading) they are not a substitute.</p>
+
+            <h3>3. On-device AI extensions — the new architecture</h3>
+            <p><a href="index.html">Review Guardian</a> is the first MV3 Chrome extension purpose-built on the Chrome 138 Prompt API for Amazon review checking. The architecture is exactly the one Fakespot couldn't afford and Mozilla couldn't ship: AI runs on the user's laptop, no review text leaves the browser, no server processes any data on the developer's behalf. Marginal cost: $0. Privacy posture: zero data collection, zero analytics, zero remote servers.</p>
+            <p>The detection runs in two passes. The fast pass is pure heuristics — verified-purchase ratio, time-clustering, reviewer history, rating distribution skew — producing an A–F trust grade on every product page in milliseconds, with no model inference required. The deep-analyse pass invokes Gemini Nano on a sample of reviews, looking for the language patterns generated text tends to exhibit, and adjusts the heuristic grade up or down. The free tier gets five deep-analyses per day, which mirrors realistic shopping cadence; the Pro tier ($3.99/month with a 7-day free trial) removes the cap.</p>
+            <p>This is the architecture Fakespot would have shipped if it had been founded in 2026 instead of 2016. The economic constraint Mozilla wrote about — the inability to sustain the model — is the constraint Review Guardian was designed around from day one.</p>
+
+            <div class="cta-row">
+                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" class="cta cta-primary">Add to Chrome — Free</a>
+                <a href="fakespot-alternatives-2026.html" class="cta cta-secondary">See the full comparison →</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Frequently asked questions</h2>
+
+            <div class="qa">
+                <h3>Did Mozilla say why they shut Fakespot down?</h3>
+                <p>Yes — in the <a href="https://blog.mozilla.org/en/mozilla/building-whats-next/">22 May 2025 corporate blog post</a> announcing the shutdown, Mozilla wrote that Fakespot <em>"didn't fit a model we could sustain."</em> They did not publish detailed financials, but the language strongly implies the cost of running the AI inference exceeded what the product could pay for. The shutdown took effect on 1 July 2025.</p>
+            </div>
+
+            <div class="qa">
+                <h3>Is Fakespot coming back?</h3>
+                <p>No. Mozilla's announcement was unambiguous about discontinuing the product, the website redirects to a farewell notice, and the Firefox Review Checker feature was removed in the same release cycle. The Fakespot domain and brand are owned by Mozilla and there has been no public indication of a relaunch. The realistic assumption is that Fakespot is permanently shut down.</p>
+            </div>
+
+            <div class="qa">
+                <h3>Why didn't a server-side AI competitor just take Fakespot's place?</h3>
+                <p>Several have tried — Savinoo, SureVett, ReviewShield, RateBud, FakeFind, Null Fake — but they hit the same unit-economics ceiling Mozilla hit. Running language-model inference on millions of reviews per day costs real money per user, and the freemium price points that work in browser-extension distribution don't cover the bill. The combined install counts of these replacements remain well under 2,000 users — they are absorbing scattered demand, not inheriting Fakespot's market.</p>
+            </div>
+
+            <div class="qa">
+                <h3>What's actually different about an on-device AI extension?</h3>
+                <p>The AI model runs on your laptop, not on a server somewhere. That has two consequences. First, your review text never leaves your browser — there is no server log of which products you scanned, no analytics, no remote data collection. Second, the developer's marginal cost per scoring is $0, which means the product can stay free at scale without the unit-economics problem that ended Fakespot. The tradeoff is that your laptop does the compute, and the extension only runs on Chrome 138 or newer.</p>
+            </div>
+
+            <div class="qa">
+                <h3>What's the catch with Chrome's Prompt API?</h3>
+                <p>The model is downloaded once, then runs locally. The download is a few hundred megabytes, which is meaningful on a metered connection but a one-time event. The model is Google's Gemini Nano, which means the extension is Chrome-only (it won't run on Firefox or Safari today). The latency depends on the user's hardware — sub-second on a modern laptop, a few seconds on older devices. None of these constraints are deal-breakers for the shopping use case, but they are the honest tradeoffs.</p>
+            </div>
+
+            <div class="qa">
+                <h3>Is Review Guardian a Fakespot replacement?</h3>
+                <p>Yes, in the literal sense: it grades Amazon product reviews on a letter scale, flags suspicious patterns, and runs as a browser extension that activates on Amazon product pages. The architectural difference is that it uses Chrome's on-device Prompt API rather than server-side inference, which is what makes the free price point sustainable and the privacy posture genuine. The product is Amazon-only at launch (one DOM to maintain well rather than five DOMs to maintain badly); Walmart and other marketplaces are on the roadmap as the on-device model and the parser mature.</p>
+            </div>
+
+            <div class="qa">
+                <h3>What happens to Fakespot's old browser extension installations?</h3>
+                <p>The extension still appears in the Chrome Web Store and in users' extension lists, but the backend is gone — the icon either greys out or returns an error when invoked, depending on which version is installed. Mozilla has not committed to removing the listing. Practically, the right move is to uninstall it, both to free the toolbar slot and to remove a permission grant for an extension that no longer functions.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>What this means for review-checking in general</h2>
+            <p>Zoom out. Fakespot's ending is not a story about one company; it is a story about a category whose economics were broken from the outset and which had to wait for the platform underneath it to catch up. Three lessons fall out of the transition that are worth pricing into whatever you replace Fakespot with.</p>
+            <ul class="bullets">
+                <li><strong>Architecture is the moat.</strong> The replacement extensions that ship with server-side inference are running the same economic experiment Mozilla ran. Some will fail the same way. The replacements that ship on Chrome's on-device Prompt API don't have the same exposure, because they don't have the same bill. When picking a successor, the architectural question — <em>where does the AI inference actually run?</em> — is more predictive of long-term survival than the feature list.</li>
+                <li><strong>Privacy posture is no longer a tradeoff.</strong> The historical assumption was that AI quality required server-side compute, and server-side compute required sending the user's data to a third party. Chrome 138 broke that assumption. An extension that does AI scoring without exfiltrating review text is no longer making a feature compromise — it is using the platform the right way. Review Guardian's "no servers, no tracking, no account" stance is not marketing; it is what the architecture forces.</li>
+                <li><strong>Browser-platform shifts are a category reset, not an evolution.</strong> Cookie AutoDelete died when Chrome enforced Manifest V3 and the volunteer maintainer didn't ship an MV3 port; the category reset, and the survivor was the extension built MV3-native from day one. Fakespot died when server-side AI inference economics stayed broken too long; the category reset, and the survivor will be the extension built on the Prompt API from day one. The pattern repeats. Pick the extension that started after the reset, not the one that survived through it.</li>
+            </ul>
+            <p>None of this is an indictment of Fakespot, which was a well-built product that solved a real problem for a long time. It is a property of the model — the AI model and the business model both — that the work the product did got cheaper to do over the same years that it got more expensive to scale. Mozilla's strategic review caught the crossover. The replacement category is built on the cheaper side.</p>
+        </section>
+
+        <section>
+            <h2>Sources and further reading</h2>
+            <ul class="sources">
+                <li><a href="https://blog.mozilla.org/en/mozilla/building-whats-next/">Investing in what moves the internet forward (Mozilla, 22 May 2025)</a> — primary source. Mozilla's own announcement of Fakespot's 1 July 2025 shutdown, including the "didn't fit a model we could sustain" passage quoted in this article.</li>
+                <li><a href="https://developer.chrome.com/docs/ai/prompt-api">Prompt API documentation (Chrome for Developers)</a> — primary source. Official Chrome documentation for the on-device Prompt API that ships in Chrome 138 and exposes Gemini Nano to extensions.</li>
+                <li><a href="https://developer.chrome.com/docs/extensions/ai">Built-in AI for Chrome extensions (Chrome for Developers)</a> — companion documentation covering manifest permissions, model availability detection, and the lifecycle of on-device sessions.</li>
+                <li><a href="https://www.pcworld.com/article/2793228/mozilla-is-discontinuing-pocket-and-fakespot.html">Mozilla is discontinuing Pocket and Fakespot (PCWorld)</a> — mainstream press coverage with user-impact framing.</li>
+                <li><a href="fakespot-alternatives-2026.html">Fakespot alternatives 2026 — an honest comparison (Review Guardian)</a> — internal comparison of the post-Fakespot extension landscape with feature, privacy, and architecture columns.</li>
+                <li><a href="index.html">Review Guardian (homepage)</a> — the on-device-AI Amazon review checker referenced throughout this article.</li>
+            </ul>
+        </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="fakespot-alternatives-2026.html">Alternatives</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID">Chrome Web Store</a>
+            </div>
+            <p>review guardian — spot the fakes. trust the rest.</p>
+        </footer>
+    </div>
+</body>
+</html>

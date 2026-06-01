@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+screenshots/video-raw/
+*.log
+.DS_Store
+.vercel/
+.env
+.env.local

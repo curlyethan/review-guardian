@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fakespot alternative — on-device AI review checker</title>
+    <meta name="description" content="Mozilla shut Fakespot down because the server costs broke. Review Guardian runs the AI on your laptop instead. A–F trust grade, free, no signup.">
+    <meta name="keywords" content="fakespot alternative, fakespot replacement, fake review detector, amazon review checker, on-device AI, chrome extension, fakespot shutdown, spot fake amazon reviews">
+    <meta property="og:title" content="review guardian — spot the fakes. trust the rest.">
+    <meta property="og:description" content="The Fakespot alternative built on Chrome's on-device AI. A–F trust grades on every Amazon product page. Free, private, no signup.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://curlyethan.github.io/review-guardian/">
+    <meta property="og:image" content="https://curlyethan.github.io/review-guardian/og/og-index.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="review guardian — spot the fakes. trust the rest.">
+    <meta name="twitter:description" content="The Fakespot alternative built on Chrome's on-device AI. A–F trust grades on every Amazon product page. Free, private, no signup.">
+    <meta name="twitter:image" content="https://curlyethan.github.io/review-guardian/og/og-index.png">
+    <link rel="canonical" href="https://curlyethan.github.io/review-guardian/">
+    <link rel="icon" type="image/svg+xml" href="icons/shield.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #047857;
+            --primary-deep: #065f46;
+            --primary-bg: #ecfdf5;
+            --ink: #0a1f1a;
+            --ink-soft: #4b5e58;
+            --paper: #ffffff;
+            --paper-soft: #f8faf9;
+            --border: #d1ddd8;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #b91c1c;
+            --shadow-card: 0 10px 24px rgba(4,120,87,0.06);
+            --shadow-cta: 0 10px 28px rgba(4,120,87,0.35);
+            --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--paper);
+            min-height: 100vh;
+        }
+
+        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                transform: none !important;
+            }
+        }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 12px 20px;
+            font-weight: 700;
+            z-index: 999;
+        }
+        .skip-link:focus { left: 12px; top: 12px; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .hero-wrap {
+            background: linear-gradient(180deg, var(--primary-bg) 0%, var(--paper) 60%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero-icon {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 8px 32px rgba(4, 120, 87, 0.28));
+        }
+
+        h1 {
+            font-family: var(--font-sans);
+            font-size: 3.6em;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            text-transform: lowercase;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        h1 .guardian { color: var(--primary); }
+
+        .brand-tagline {
+            font-family: var(--font-sans);
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 28px;
+            letter-spacing: 0.2px;
+            text-transform: lowercase;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: var(--ink-soft);
+            margin-bottom: 24px;
+            max-width: 620px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.55;
+        }
+
+        .social-proof {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            font-size: 0.9em;
+            color: var(--ink-soft);
+        }
+        .social-proof .sp-item strong { color: var(--ink); margin-right: 4px; }
+        .social-proof .sp-item .stars { color: #d97706; letter-spacing: 1px; margin-right: 4px; }
+        .social-proof .sp-item.featured {
+            color: var(--primary);
+            background: rgba(4, 120, 87, 0.08);
+            border: 1px solid rgba(4, 120, 87, 0.25);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .comparison-cta {
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+        }
+        .comparison-cta a {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(4, 120, 87, 0.4);
+            font-weight: 600;
+        }
+        .comparison-cta a:hover {
+            border-bottom-style: solid;
+            color: var(--primary-deep);
+        }
+        .comparison-cta-secondary {
+            margin-top: 8px;
+            margin-bottom: 28px;
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+        }
+        .comparison-cta-secondary a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .comparison-cta-secondary a:hover { text-decoration: underline; }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 36px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1em;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            min-height: 44px;
+        }
+
+        .cta-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: var(--shadow-cta);
+            font-size: 1.15em;
+            padding: 20px 44px;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-4px);
+            background: var(--primary-deep);
+            box-shadow: 0 14px 32px rgba(4,120,87,0.45);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            font-size: 0.95em;
+            padding: 14px 24px;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(4, 120, 87, 0.06);
+            color: var(--primary-deep);
+            border-color: var(--primary-deep);
+        }
+
+        /* Browser badges */
+        .browser-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: var(--ink-soft);
+        }
+
+        /* Hero media */
+        .hero-media {
+            max-width: 880px;
+            margin: 48px auto 0;
+            padding: 0 8px;
+        }
+        .hero-media video,
+        .hero-media img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            display: block;
+        }
+        .hero-media-caption {
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--ink-soft);
+            margin-top: 12px;
+        }
+
+        /* Sections */
+        section {
+            margin: 60px 0;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: linear-gradient(to bottom, var(--primary), var(--success));
+            border-radius: 2px;
+        }
+
+        /* Feature grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--paper);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(4, 120, 87, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(4,120,87,0.10);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--ink-soft);
+            font-size: 0.95em;
+        }
+
+        /* Why section */
+        .why-content {
+            background: var(--paper-soft);
+            border-radius: 16px;
+            padding: 32px;
+            border-left: 4px solid var(--primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .why-content p {
+            color: var(--ink-soft);
+            margin-bottom: 16px;
+        }
+
+        .why-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .why-content strong { color: var(--ink); }
+
+        .why-content a {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(4, 120, 87, 0.4);
+        }
+        .why-content a:hover {
+            border-bottom-style: solid;
+        }
+
+        /* Grade legend */
+        .grade-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .grade-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 8px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--paper);
+            font-size: 0.85em;
+            color: var(--ink-soft);
+            text-align: center;
+        }
+        .grade-pill .grade-letter {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 1.4em;
+            line-height: 1;
+        }
+        .grade-pill[data-grade="A"] .grade-letter,
+        .grade-pill[data-grade="B"] .grade-letter { color: var(--success); }
+        .grade-pill[data-grade="C"] .grade-letter { color: var(--warning); }
+        .grade-pill[data-grade="D"] .grade-letter,
+        .grade-pill[data-grade="F"] .grade-letter { color: var(--danger); }
+
+        /* Premium */
+        .premium-card {
+            background: linear-gradient(135deg, rgba(4, 120, 87, 0.06), rgba(22, 163, 74, 0.06));
+            border: 1px solid rgba(4, 120, 87, 0.25);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .premium-price {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .premium-price .per { font-size: 0.5em; font-weight: 600; color: var(--ink-soft); }
+
+        .premium-note {
+            color: var(--ink-soft);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .premium-features {
+            list-style: none;
+        }
+
+        .premium-features li {
+            padding: 8px 0;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .premium-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .premium-cta {
+            display: inline-flex;
+            margin-top: 18px;
+        }
+
+        /* Privacy */
+        .privacy-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .privacy-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--ink-soft);
+            padding: 12px 14px;
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .privacy-list li::before {
+            content: '';
+            flex: 0 0 18px;
+            height: 18px;
+            margin-top: 3px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>");
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        .privacy-list li strong { color: var(--ink); margin-right: 4px; }
+
+        /* FAQ */
+        .faq-list {
+            display: grid;
+            gap: 14px;
+        }
+        .faq-item {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow-card);
+        }
+        .faq-item h3 {
+            color: var(--ink);
+            font-size: 1.05em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .faq-item p {
+            color: var(--ink-soft);
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 80px;
+            padding: 32px 0 40px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--ink-soft);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; letter-spacing: -1px; }
+            .brand-tagline { font-size: 1em; margin-bottom: 18px; }
+            .tagline { font-size: 1em; margin-bottom: 18px; }
+            .hero { padding: 24px 0; }
+            .hero-icon { width: 88px; height: 88px; margin-bottom: 16px; }
+            .social-proof { gap: 8px 14px; font-size: 0.82em; margin-bottom: 22px; }
+            .cta-primary { padding: 16px 28px; font-size: 1em; width: 100%; justify-content: center; }
+            .cta-secondary { padding: 12px 20px; font-size: 0.9em; }
+            .cta-buttons { flex-direction: column; gap: 10px; width: 100%; }
+            .browser-badges { gap: 6px; }
+            .badge { padding: 6px 10px; font-size: 0.78em; }
+            section { margin: 40px 0; }
+            h2 { font-size: 1.4em; }
+            .why-content, .premium-card, .faq-item { padding: 22px; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Review Guardian",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome 138 or newer",
+        "description": "Review Guardian grades every Amazon review A–F using on-device AI. The Fakespot alternative that runs on your laptop, not someone else's server. Free Chrome extension. No signup, no servers, no data collection.",
+        "url": "https://curlyethan.github.io/review-guardian/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID",
+        "image": "https://curlyethan.github.io/review-guardian/og/og-index.png",
+        "softwareVersion": "0.2.0",
+        "datePublished": "2026-05-21",
+        "offers": [
+            {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "description": "Free tier: A–F trust grade on every Amazon review, 5 Deep Analyze runs per day (50 with review-bait bonus), Adjusted Rating, per-review flagging."
+            },
+            {
+                "@type": "Offer",
+                "price": "3.99",
+                "priceCurrency": "USD",
+                "description": "Pro tier ($3.99/month, 7-day free trial): unlimited Deep Analyze, trust-grade CSV export, priority detection updates."
+            }
+        ],
+        "featureList": [
+            "A–F trust grade on every Amazon review",
+            "7-signal heuristic detector (text patterns, reviewer history, timing, language)",
+            "On-device Gemini Nano AI — no review text leaves your browser",
+            "Deep Analyze quota with review-bait unlock",
+            "Adjusted Rating that strips suspected fakes",
+            "Per-review flagging directly on Amazon's page",
+            "Trust-grade CSV export (Pro)",
+            "Badge legend explaining every grade",
+            "Amazon-only: one DOM, fully supported"
+        ],
+        "publisher": {
+            "@type": "Organization",
+            "name": "Review Guardian",
+            "url": "https://curlyethan.github.io/review-guardian/"
+        }
+    }
+    </script>
+    <!-- KEEP IN SYNC WITH ON-PAGE FAQ BLOCK AT line ~720 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is Review Guardian a Fakespot replacement?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Mozilla shut Fakespot down on 1 July 2025 because server-side LLM inference at consumer scale was uneconomic. Review Guardian solves the same problem — grading the trustworthiness of Amazon reviews — using on-device AI that runs in your browser instead of on someone else's server. There are no per-user inference costs to break, so the tool stays free."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How does Review Guardian grade reviews without sending data anywhere?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Chrome 138 ships an on-device large language model called Gemini Nano, accessible to extensions through the Prompt API. Review Guardian feeds each review through Gemini Nano locally — the model lives on your laptop, the inference happens in your browser, the review text never leaves the page. We pair that with a 7-signal heuristic detector (text patterns, reviewer history, timing, language) to produce an A–F trust grade."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why is it Amazon-only?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "One platform, one DOM. We'd rather ship a working Amazon experience than a half-broken multi-marketplace one. Walmart, Best Buy and eBay are on the roadmap once the Amazon detector is rock-solid."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does the Deep Analyze quota do?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Every visit to an Amazon product page gets the full A–F grade automatically and for free. Deep Analyze is a heavier per-review breakdown — it explains exactly which signals triggered a fake-review flag. Free users get 5 Deep Analyze runs per day, or 50 after leaving a Chrome Web Store review (the unlock is automatic). Pro users get unlimited."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much does Review Guardian cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Free for the core A–F grade on every Amazon review, 5 Deep Analyze runs per day, Adjusted Rating, and per-review flagging. Pro is $3.99/month with a 7-day free trial — it adds unlimited Deep Analyze, trust-grade CSV export, and priority detection updates. No annual plan, cancel any time."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Review Guardian track me or send data to your servers?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. There are no servers — the AI runs in your browser, not ours. No tracking, no telemetry, no account required. Reviews stay on Amazon's page; trust scores stay on yours. The extension only has permission for Amazon domains; we don't request access to other websites."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What browsers does Review Guardian support?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Chrome 138 or newer. The on-device AI requires Chrome's Prompt API, which shipped in Chrome 138. Brave, Edge, Opera and Vivaldi will work once their Chromium base reaches 138 with the Prompt API enabled. Firefox doesn't have an equivalent in 2026 — that's a platform limitation, not a feature we declined to ship."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Review Guardian",
+        "url": "https://curlyethan.github.io/review-guardian/",
+        "logo": "https://curlyethan.github.io/review-guardian/icons/shield.svg",
+        "sameAs": [
+            "https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="hero-wrap">
+        <div class="container">
+            <header class="hero">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="hero-icon" role="img" aria-label="Review Guardian shield with magnifier glyph" width="120" height="120">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#047857"/>
+                            <stop offset="100%" stop-color="#065f46"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="50" fill="url(#bg)"/>
+                    <path d="M50 14 L75 24 L75 50 Q75 68 50 80 Q25 68 25 50 L25 24 Z" fill="#ffffff" opacity="0.97"/>
+                    <circle cx="45" cy="45" r="11" fill="none" stroke="#047857" stroke-width="5"/>
+                    <line x1="53" y1="53" x2="65" y2="65" stroke="#047857" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="41" cy="41" r="3" fill="#ffffff" opacity="0.45"/>
+                </svg>
+                <h1>review <span class="guardian">guardian</span></h1>
+                <p class="brand-tagline">spot the fakes. trust the rest.</p>
+                <p class="tagline">Review Guardian grades every Amazon review A–F using on-device AI. The Fakespot alternative that runs on your laptop, not someone else's server.</p>
+                <div class="social-proof">
+                    <span class="sp-item"><strong>Chrome 138+</strong> on-device AI</span>
+                    <span class="sp-item"><span class="stars" aria-hidden="true">A–F</span><span class="sr-only">A to F</span>trust grade per review</span>
+                    <span class="sp-item featured">★ New for 2026</span>
+                </div>
+
+                <p class="comparison-cta">
+                    <a href="fakespot-alternatives-2026.html">Coming from Fakespot? See the 2026 comparison →</a>
+                </p>
+                <p class="comparison-cta-secondary">
+                    Background reading: <a href="why-fakespot-stopped-working.html">why Fakespot shut down and where its users went →</a>
+                </p>
+
+                <div class="cta-buttons">
+                    <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" class="cta cta-primary">
+                        Add to Chrome — Free
+                    </a>
+                    <a href="#features" class="cta cta-secondary">
+                        See how it works
+                    </a>
+                </div>
+
+                <div class="browser-badges">
+                    <span class="badge">Chrome 138+</span>
+                    <span class="badge">Brave (138+)</span>
+                    <span class="badge">Edge (138+)</span>
+                    <span class="badge">Opera (138+)</span>
+                </div>
+            </header>
+
+            <figure class="hero-media">
+                <video src="demo.mp4" poster="demo-poster.png" controls preload="none" playsinline width="1280" height="720" aria-label="30-second demo showing Review Guardian grading reviews on an Amazon product page">
+                    <img src="demo-poster.png" alt="Screenshot of Review Guardian grading Amazon reviews A–F on a product page" width="1280" height="720">
+                </video>
+                <figcaption class="hero-media-caption">30-second demo — Review Guardian grading a real Amazon product page</figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <main id="main" class="container">
+        <section id="features">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>A–F trust grade per review</h3>
+                    <p>Every Amazon review gets a letter grade on the page itself. Green for trustworthy, amber for suspect, red for almost-certainly fake. No clicking through. No waiting.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>7-signal heuristic detector</h3>
+                    <p>Text patterns, reviewer history, timing clusters, language fingerprint, photo reuse, verified-purchase status, helpfulness ratio. Each signal feeds the grade so it's never one-shot fragile.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>On-device Gemini Nano</h3>
+                    <p>The AI lives on your laptop. Reviews are fed to Chrome's built-in Prompt API and graded locally. Your reading habits never leave your browser — there's no server to leak them.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Deep Analyze quota</h3>
+                    <p>5 free Deep Analyze runs per day, or 50 after a Chrome Web Store review. Pro unlocks unlimited. Deep Analyze breaks down exactly which signals triggered a fake-review flag.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Adjusted Rating</h3>
+                    <p>See what the product's star rating would be if the suspected fakes were stripped out. The headline number Amazon shows you isn't always the one you should buy from.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Per-review flagging</h3>
+                    <p>Click any review on Amazon and Review Guardian explains its grade in plain English. No reading between the lines. No vague "this might be sponsored" disclaimers.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Trust-grade CSV export</h3>
+                    <p>Pro users export the full grade-per-review table to CSV. Useful for sellers auditing their own listings and for journalists tracking review-bombing campaigns.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Badge legend on every product page</h3>
+                    <p>A small inline legend tells you what A through F actually mean, what the heuristic looks for, and which signals were strongest on this listing. No mystery scoring.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Amazon-only — fully supported</h3>
+                    <p>One platform, one DOM. We'd rather ship a working Amazon experience than a half-broken multi-marketplace one. Walmart and eBay are on the roadmap.</p>
+                </div>
+            </div>
+
+            <div class="grade-legend" aria-label="Trust-grade legend">
+                <div class="grade-pill" data-grade="A"><span class="grade-letter">A</span><span>highly trustworthy</span></div>
+                <div class="grade-pill" data-grade="B"><span class="grade-letter">B</span><span>mostly trustworthy</span></div>
+                <div class="grade-pill" data-grade="C"><span class="grade-letter">C</span><span>mixed signals</span></div>
+                <div class="grade-pill" data-grade="D"><span class="grade-letter">D</span><span>likely incentivised</span></div>
+                <div class="grade-pill" data-grade="F"><span class="grade-letter">F</span><span>almost certainly fake</span></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Why Review Guardian?</h2>
+            <div class="why-content">
+                <p><strong>Fakespot shut down on 1 July 2025.</strong> Mozilla acknowledged the impact on the user base it was leaving behind in its <a href="https://blog.mozilla.org/en/mozilla/building-whats-next/" rel="noopener">2025-05-22 announcement</a>: server-side LLM inference at consumer scale wasn't a model they could sustain. Millions of shoppers who relied on Fakespot were left without a working replacement.</p>
+                <p>Review Guardian is <strong>built from the ground up for on-device AI</strong>. Chrome 138 ships Gemini Nano, the same kind of large language model Fakespot used — except it runs in your browser, not in someone else's data centre. There are no per-user inference costs to break. The tool stays free indefinitely because the economics that killed Fakespot don't apply here.</p>
+                <p>It's <strong>actively maintained</strong>, Amazon-focused on purpose (one DOM, fully supported), and graded under a 7-signal heuristic that's harder to game than any single ML model. Chrome 138 or newer required. Your laptop does the AI work — that's the trade for $0 server costs and zero data leaving your browser.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Pro</h2>
+            <div class="premium-card">
+                <div class="premium-price">$3.99<span class="per"> / month</span></div>
+                <div class="premium-note">7-day free trial. Cancel any time. No annual contract.</div>
+                <ul class="premium-features">
+                    <li>Unlimited Deep Analyze (free tier: 5 per day, 50 with review bonus)</li>
+                    <li>Trust-grade CSV export for any product page</li>
+                    <li>Priority detection updates as Amazon's review patterns shift</li>
+                    <li>Early access to Walmart and eBay support when they ship</li>
+                    <li>Support continued development of an on-device, no-server tool</li>
+                </ul>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" class="cta cta-primary premium-cta">Start 7-day trial</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Privacy First</h2>
+            <ul class="privacy-list">
+                <li><span><strong>No servers.</strong> The AI runs in your browser, not ours.</span></li>
+                <li><span><strong>No tracking.</strong> We don't see what you analyze, ever.</span></li>
+                <li><span><strong>No account.</strong> Install and go.</span></li>
+                <li><span><strong>No data collection.</strong> Reviews stay on Amazon's page; trust scores stay on yours.</span></li>
+                <li><span><strong>Minimal permissions.</strong> Amazon domains only. No "all websites" creep.</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Frequently asked questions</h2>
+            <!-- KEEP IN SYNC WITH FAQPage JSON-LD AT line ~415 -->
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Is Review Guardian a Fakespot replacement?</h3>
+                    <p>Yes. Mozilla shut Fakespot down on 1 July 2025 because server-side LLM inference at consumer scale was uneconomic. Review Guardian solves the same problem — grading the trustworthiness of Amazon reviews — using on-device AI that runs in your browser instead of on someone else's server. There are no per-user inference costs to break, so the tool stays free.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How does Review Guardian grade reviews without sending data anywhere?</h3>
+                    <p>Chrome 138 ships an on-device large language model called Gemini Nano, accessible to extensions through the Prompt API. Review Guardian feeds each review through Gemini Nano locally — the model lives on your laptop, the inference happens in your browser, the review text never leaves the page. We pair that with a 7-signal heuristic detector (text patterns, reviewer history, timing, language) to produce an A–F trust grade.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Why is it Amazon-only?</h3>
+                    <p>One platform, one DOM. We'd rather ship a working Amazon experience than a half-broken multi-marketplace one. Walmart, Best Buy and eBay are on the roadmap once the Amazon detector is rock-solid.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What does the Deep Analyze quota do?</h3>
+                    <p>Every visit to an Amazon product page gets the full A–F grade automatically and for free. Deep Analyze is a heavier per-review breakdown — it explains exactly which signals triggered a fake-review flag. Free users get 5 Deep Analyze runs per day, or 50 after leaving a Chrome Web Store review (the unlock is automatic). Pro users get unlimited.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How much does Review Guardian cost?</h3>
+                    <p>Free for the core A–F grade on every Amazon review, 5 Deep Analyze runs per day, Adjusted Rating, and per-review flagging. Pro is $3.99/month with a 7-day free trial — it adds unlimited Deep Analyze, trust-grade CSV export, and priority detection updates. No annual plan, cancel any time.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Does Review Guardian track me or send data to your servers?</h3>
+                    <p>No. There are no servers — the AI runs in your browser, not ours. No tracking, no telemetry, no account required. Reviews stay on Amazon's page; trust scores stay on yours. The extension only has permission for Amazon domains; we don't request access to other websites.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What browsers does Review Guardian support?</h3>
+                    <p>Chrome 138 or newer. The on-device AI requires Chrome's Prompt API, which shipped in Chrome 138. Brave, Edge, Opera and Vivaldi will work once their Chromium base reaches 138 with the Prompt API enabled. Firefox doesn't have an equivalent in 2026 — that's a platform limitation, not a feature we declined to ship.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>See it on a real Amazon page</h2>
+            <figure class="hero-media" style="margin-top: 0;">
+                <img src="screenshots/hero-amazon-product.png" alt="Review Guardian overlay showing A–F trust grades on Amazon review cards alongside the Adjusted Rating widget" width="1280" height="800" loading="lazy">
+                <figcaption class="hero-media-caption">Adjusted Rating + A–F badges sit inline with Amazon's native review UI. No popups. No extra tabs.</figcaption>
+            </figure>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="fakespot-alternatives-2026.html">Fakespot alternatives 2026</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID">Chrome Web Store</a>
+            </div>
+            <p>Review Guardian — spot the fakes. trust the rest.</p>
+        </footer>
+    </main>
+</body>
+</html>

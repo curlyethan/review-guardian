@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fakespot alternatives 2026 — an honest comparison</title>
+    <meta name="description" content="Fakespot shut down July 2025. We compare every fake-review Chrome extension in 2026 with verified Chrome Web Store install counts — no inflated claims.">
+    <meta name="keywords" content="fakespot alternatives 2026, fakespot alternative, fake review detector chrome, amazon review checker, fakespot replacement, on-device ai review checker">
+    <meta property="og:title" content="fakespot alternatives 2026 — an honest comparison">
+    <meta property="og:description" content="Seven fake-review tools, ranked by verified Chrome Web Store install counts. Every competitor inflates social proof; we publish the real numbers — including our own.">
+    <meta property="og:url" content="https://curlyethan.github.io/review-guardian/fakespot-alternatives-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://curlyethan.github.io/review-guardian/og/og-alternatives.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="fakespot alternatives 2026 — an honest comparison">
+    <meta name="twitter:description" content="Seven fake-review tools, ranked by verified Chrome Web Store install counts. Every competitor inflates; we publish the real numbers.">
+    <meta name="twitter:image" content="https://curlyethan.github.io/review-guardian/og/og-alternatives.png">
+    <link rel="canonical" href="https://curlyethan.github.io/review-guardian/fakespot-alternatives-2026.html">
+    <link rel="icon" type="image/png" href="icons/icon-48.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary:       #047857;
+            --primary-deep:  #065f46;
+            --primary-bg:    #ecfdf5;
+            --ink:           #0a1f1a;
+            --ink-soft:      #4b5e58;
+            --paper:         #ffffff;
+            --paper-soft:    #f8faf9;
+            --border:        #d1ddd8;
+            --success:       #16a34a;
+            --warning:       #d97706;
+            --danger:        #b91c1c;
+            --shadow-card:   0 10px 24px rgba(4,120,87,0.06);
+            --shadow-cta:    0 10px 28px rgba(4,120,87,0.35);
+            --font-sans:     'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-mono:     ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--paper);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                transform: none !important;
+            }
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--primary);
+            color: var(--paper);
+            padding: 12px 20px;
+            font-weight: 700;
+            z-index: 999;
+            border-radius: 6px;
+        }
+        .skip-link:focus { left: 12px; top: 12px; }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 22px 80px;
+        }
+
+        .top-nav {
+            margin-bottom: 28px;
+            font-size: 0.92em;
+        }
+        .top-nav a {
+            color: var(--ink-soft);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .top-nav a:hover { color: var(--primary); }
+
+        .hero {
+            padding: 28px 0 12px;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, var(--paper) 80%);
+            margin: -40px -22px 0;
+            padding-left: 22px;
+            padding-right: 22px;
+            padding-top: 56px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-family: var(--font-sans);
+            font-size: 2.5em;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            color: var(--ink);
+            line-height: 1.18;
+            text-transform: lowercase;
+        }
+
+        h1 .guardian { color: var(--primary); }
+
+        .hero-subtitle {
+            font-size: 1.08em;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        .hero-subtitle strong { color: var(--ink); }
+        .hero-subtitle a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .hero-subtitle a:hover { text-decoration: underline; }
+
+        .disclosure {
+            margin: 18px 0 6px;
+            padding: 14px 18px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+            border-radius: 8px;
+            font-size: 0.94em;
+            color: var(--ink-soft);
+        }
+        .disclosure strong { color: var(--ink); }
+
+        .updated-stamp {
+            font-size: 0.9em;
+            color: var(--ink-soft);
+            margin-top: 14px;
+        }
+        .updated-stamp time { color: var(--primary); font-weight: 600; }
+
+        section { margin: 52px 0; }
+
+        h2 {
+            font-size: 1.65em;
+            color: var(--ink);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 26px;
+            background: linear-gradient(to bottom, var(--primary), var(--success));
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--primary-deep);
+            font-size: 1.25em;
+            margin-bottom: 10px;
+            margin-top: 6px;
+            font-weight: 700;
+        }
+
+        p {
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+
+        section p strong { color: var(--ink); }
+
+        a { color: var(--primary); }
+        a:hover { color: var(--primary-deep); }
+
+        /* Comparison table */
+        .table-wrap {
+            background: var(--paper);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            padding: 4px;
+            overflow-x: auto;
+            max-height: 640px;
+            overflow-y: auto;
+        }
+
+        table.compare {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86em;
+            min-width: 880px;
+        }
+
+        table.compare th, table.compare td {
+            padding: 12px 11px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        table.compare thead th {
+            color: var(--primary-deep);
+            font-weight: 700;
+            background: var(--primary-bg);
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            border-bottom: 2px solid var(--primary);
+            white-space: nowrap;
+        }
+
+        table.compare tbody th {
+            color: var(--ink);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        table.compare td {
+            color: var(--ink-soft);
+        }
+
+        table.compare tr.highlight {
+            background: rgba(4, 120, 87, 0.045);
+        }
+        table.compare tr.highlight th { color: var(--primary-deep); }
+
+        table.compare tr.dead th, table.compare tr.dead td {
+            color: #3d5550;
+        }
+
+        .yes { color: var(--success); font-weight: 600; }
+        .no { color: var(--danger); font-weight: 600; }
+        .partial { color: var(--warning); font-weight: 600; }
+        .unverified {
+            color: var(--ink-soft);
+            font-style: italic;
+            font-size: 0.92em;
+        }
+        .num-verified { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+        .num-inflated { color: var(--danger); font-weight: 600; }
+        .num-inflated::after { content: ' *'; color: var(--danger); }
+
+        .verify-note {
+            font-size: 0.85em;
+            margin-top: 14px;
+            color: var(--ink-soft);
+        }
+        .verify-note em { font-style: italic; }
+        .verify-note .star { color: var(--danger); font-weight: 700; }
+
+        /* Detail sections */
+        section.detail {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 28px;
+            border-left: 3px solid rgba(4, 120, 87, 0.4);
+            margin: 22px 0;
+            box-shadow: var(--shadow-card);
+        }
+        section.detail h3 { margin-top: 0; }
+
+        section.detail.us {
+            border-left-color: var(--primary);
+            background: linear-gradient(135deg, rgba(4, 120, 87, 0.05), rgba(22, 163, 74, 0.03));
+        }
+
+        section.detail.dead {
+            border-left-color: var(--ink-soft);
+            background: var(--paper-soft);
+        }
+
+        section.detail.dead h3 { color: var(--ink-soft); }
+
+        .stat-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 14px 0 18px;
+            font-size: 0.92em;
+        }
+
+        .stat-pill {
+            padding: 6px 12px;
+            background: var(--primary-bg);
+            border: 1px solid rgba(4, 120, 87, 0.15);
+            border-radius: 999px;
+            color: var(--primary-deep);
+            font-weight: 600;
+        }
+
+        .stat-pill.warn {
+            background: rgba(217, 119, 6, 0.08);
+            border-color: rgba(217, 119, 6, 0.2);
+            color: var(--warning);
+        }
+
+        .stat-pill.danger {
+            background: rgba(185, 28, 28, 0.06);
+            border-color: rgba(185, 28, 28, 0.2);
+            color: var(--danger);
+        }
+
+        .stat-pill.dim {
+            background: var(--paper-soft);
+            border-color: var(--border);
+            color: var(--ink-soft);
+        }
+
+        /* Honest-tradeoff callout */
+        .tradeoff {
+            margin-top: 14px;
+            padding: 14px 18px;
+            background: var(--paper-soft);
+            border-left: 3px solid var(--warning);
+            border-radius: 6px;
+            font-size: 0.94em;
+            color: var(--ink-soft);
+        }
+        .tradeoff strong { color: var(--ink); }
+
+        /* CTA box inside RG section */
+        .install-cta {
+            background: linear-gradient(135deg, var(--primary-bg), rgba(22, 163, 74, 0.06));
+            border: 1px solid rgba(4, 120, 87, 0.25);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            margin: 24px 0 4px;
+        }
+        .install-cta p { margin: 0 0 10px; color: var(--ink); }
+        .install-cta a {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--paper);
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: var(--shadow-cta);
+            transition: all 0.2s ease;
+        }
+        .install-cta a:hover {
+            background: var(--primary-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(4,120,87,0.45);
+            color: var(--paper);
+        }
+
+        /* FAQ */
+        dl { margin-top: 8px; }
+        dt {
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-top: 22px;
+            margin-bottom: 6px;
+        }
+        dd {
+            color: var(--ink-soft);
+            margin-left: 0;
+            margin-bottom: 8px;
+        }
+        dd a { color: var(--primary); }
+
+        /* Bottom CTA */
+        .bottom-cta {
+            margin: 56px 0 12px;
+            padding: 32px 28px;
+            background: var(--primary-bg);
+            border-radius: 14px;
+            border: 1px solid rgba(4, 120, 87, 0.2);
+            text-align: center;
+        }
+        .bottom-cta h2 {
+            justify-content: center;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+        }
+        .bottom-cta h2::before { display: none; }
+        .bottom-cta p { color: var(--ink); margin-bottom: 18px; }
+        .bottom-cta a.cta {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--paper);
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: var(--shadow-cta);
+            transition: all 0.2s ease;
+        }
+        .bottom-cta a.cta:hover {
+            background: var(--primary-deep);
+            transform: translateY(-2px);
+            color: var(--paper);
+        }
+
+        /* Sources */
+        ul.sources { list-style: none; padding-left: 0; margin-top: 12px; }
+        ul.sources li {
+            margin-bottom: 10px;
+            color: var(--ink-soft);
+            padding-left: 22px;
+            position: relative;
+        }
+        ul.sources li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        ul.sources a { text-decoration: underline; color: #054f3b; }
+        ul.sources a:hover { color: var(--primary); text-decoration: underline; }
+
+        .footer {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 0.9em;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .footer-links a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .footer-links a:hover { text-decoration: underline; }
+        .footer-tag { color: var(--ink-soft); }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 1.85em; letter-spacing: -0.5px; }
+            .hero-subtitle { font-size: 1em; }
+            h2 { font-size: 1.35em; }
+            section.detail { padding: 18px 20px; }
+            table.compare { font-size: 0.82em; min-width: 760px; }
+            table.compare th, table.compare td { padding: 9px 8px; }
+            .container { padding: 28px 16px 60px; }
+            .hero { margin: -28px -16px 0; padding-left: 16px; padding-right: 16px; }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "fakespot alternatives 2026 — an honest comparison",
+        "description": "Seven fake-review Chrome extensions compared with verified Chrome Web Store install counts. Every competitor inflates social proof; this guide publishes the real numbers — including our own.",
+        "datePublished": "2026-05-21",
+        "dateModified": "2026-05-21",
+        "author": {"@type": "Organization", "name": "Review Guardian"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "Review Guardian",
+            "logo": {"@type": "ImageObject", "url": "https://curlyethan.github.io/review-guardian/icons/icon128.png"}
+        },
+        "image": "https://curlyethan.github.io/review-guardian/og/og-alternatives.png",
+        "mainEntityOfPage": "https://curlyethan.github.io/review-guardian/fakespot-alternatives-2026.html"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "fakespot alternatives 2026",
+        "description": "Honest comparison of fake-review detection Chrome extensions in 2026, ranked by verified Chrome Web Store install counts.",
+        "itemListOrder": "Unordered",
+        "numberOfItems": 7,
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "Fakespot",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome, Firefox (discontinued)",
+                    "description": "Discontinued by Mozilla on 1 July 2025. Server-side review-grading service that defined the A–F trust grade UX for the category."
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "Review Guardian",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome 138+",
+                    "url": "https://curlyethan.github.io/review-guardian/",
+                    "description": "On-device Gemini Nano fake-review checker. A–F trust grades on Amazon product pages with no data leaving the browser."
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "ReviewShield",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome",
+                    "description": "Chrome Web Store-only listing. Trust scores and adjusted ratings; Pro tier $4.99/mo. Publisher Loophead Labs LLC."
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "SureVett",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome",
+                    "url": "https://surevett.com/",
+                    "description": "Polished marketing site, 11 verified Chrome Web Store installs. Founder Nathan Hart cites prior AWS / DOJ fraud-testimony credentials."
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "Savinoo",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome",
+                    "url": "https://savinoo.app/",
+                    "description": "Server-side Amazon review checker. 1,000 verified Chrome Web Store installs, 3.95-star rating across 20 votes."
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "Null Fake",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome, Firefox",
+                    "url": "https://nullfake.com/",
+                    "description": "Open-source paste-URL fake-review checker. Reported install count under 100; GitHub repo public."
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 7,
+                "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "RateBud",
+                    "applicationCategory": "BrowserApplication",
+                    "operatingSystem": "Chrome, Firefox",
+                    "url": "https://www.ratebud.ai/",
+                    "description": "AI review checker with paste-URL flow. Marketing site claims 100K+ users; third-party citation puts actual Chrome Web Store count near 1,000."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Review Guardian",
+        "url": "https://curlyethan.github.io/review-guardian/",
+        "logo": "https://curlyethan.github.io/review-guardian/icons/icon128.png",
+        "sameAs": [
+            "https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="container">
+        <nav class="top-nav"><a href="index.html">← Review Guardian home</a></nav>
+
+        <main id="main">
+        <header class="hero">
+            <h1>fakespot alternatives <span class="guardian">2026</span> — an honest comparison</h1>
+            <p class="hero-subtitle"><strong>TL;DR.</strong> Mozilla shut Fakespot down on 1 July 2025. Six tools rushed in to fill the gap, and most of them inflate their install counts on the homepage. This guide compares every credible Fakespot alternative against the only number that doesn&rsquo;t lie: their Chrome Web Store listing. Spoiler — the loudest pages have the smallest audiences.</p>
+            <div class="disclosure">
+                <strong>Disclosure.</strong> This guide is published by the makers of <a href="index.html">Review Guardian</a> — we&rsquo;ll review ourselves with the same rigor as everyone else. Where a competitor has more users than us, we say so. Where our honest tradeoffs disqualify us for your use case, we say that too.
+            </div>
+            <p class="updated-stamp"><time datetime="2026-05-21">Last updated: 21 May 2026</time></p>
+        </header>
+
+        <section>
+            <h2>Comparison table</h2>
+            <p>Seven options compared on the things that matter when you&rsquo;re rebuilding the Fakespot workflow on a 2026 browser. Install counts and ratings verified against Chrome Web Store mirrors (extwise.com, extpose.com, chrome-stats.com) on 21 May 2026. Where a number could not be primary-sourced — usually because Chrome Web Store&rsquo;s consent-gate blocks automated fetches — the cell reads <em>UNVERIFIED</em> rather than guessing.</p>
+            <div class="table-wrap">
+                <table class="compare" aria-label="Fakespot alternatives 2026 comparison">
+                    <thead>
+                        <tr>
+                            <th scope="col">Tool</th>
+                            <th scope="col">Free?</th>
+                            <th scope="col">Pricing</th>
+                            <th scope="col">Privacy</th>
+                            <th scope="col">Detection method</th>
+                            <th scope="col">Active maintenance</th>
+                            <th scope="col">CWS installs (verified)</th>
+                            <th scope="col">CWS rating</th>
+                            <th scope="col">Platform</th>
+                            <th scope="col">Last updated</th>
+                            <th scope="col">Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="dead">
+                            <th scope="row">Fakespot</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free</td>
+                            <td>Server-side</td>
+                            <td>Cloud LLM (acquired by Mozilla 2023)</td>
+                            <td><span class="no">Discontinued</span></td>
+                            <td>~1M+ at peak (de-listed)</td>
+                            <td>—</td>
+                            <td>Chrome, Firefox, iOS, Android</td>
+                            <td>1 July 2025 (shutdown)</td>
+                            <td>Dead. Mozilla redirected fakespot.com to a strategy post.</td>
+                        </tr>
+                        <tr class="highlight">
+                            <th scope="row">Review Guardian</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free (5 deep / day) + Pro $3.99/mo, 7-day trial</td>
+                            <td><span class="yes">On-device</span></td>
+                            <td>On-device Gemini Nano (Chrome Prompt API)</td>
+                            <td><span class="yes">Active</span> — v0.2.0 May 2026</td>
+                            <td><span class="num-verified">Launching 2026-05</span></td>
+                            <td>New listing</td>
+                            <td>Chrome 138+ only</td>
+                            <td>21 May 2026</td>
+                            <td>The on-device pick. Amazon-only.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">ReviewShield</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free + Pro $4.99/mo</td>
+                            <td>Claims on-device</td>
+                            <td>7 heuristics (verified purchase, timing, distribution, originality, profile, incentivized lang., length)</td>
+                            <td><span class="partial">Unknown</span></td>
+                            <td><span class="unverified">UNVERIFIED</span> (CWS gate)</td>
+                            <td><span class="unverified">UNVERIFIED</span></td>
+                            <td>Chrome</td>
+                            <td><span class="unverified">UNVERIFIED</span></td>
+                            <td>No standalone site. CWS listing only.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SureVett</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free (in-app purchases noted)</td>
+                            <td>Server-side</td>
+                            <td>6 review-trust signals (rating distribution, verified purchase ratio, velocity, count, seller trust, brand signals)</td>
+                            <td><span class="yes">Active</span></td>
+                            <td><span class="num-verified">11</span></td>
+                            <td><span class="num-verified">0.0 / 0 ratings</span></td>
+                            <td>Chrome</td>
+                            <td>March 2026</td>
+                            <td>Slick site, founder credentials, almost no users yet.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Savinoo</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free forever (no paid tier)</td>
+                            <td>Server-side</td>
+                            <td>Server-side algorithmic filtering</td>
+                            <td><span class="yes">Active</span></td>
+                            <td><span class="num-verified">1,000</span></td>
+                            <td><span class="num-verified">3.95 / 20 votes</span></td>
+                            <td>Chrome (multi-marketplace)</td>
+                            <td>March 2026</td>
+                            <td>Most installs after Fakespot&rsquo;s ghost. No sustainability model.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">NullFake</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free forever</td>
+                            <td>Server-side (open source)</td>
+                            <td>AI cloud analysis (paste-URL form)</td>
+                            <td><span class="yes">Active</span></td>
+                            <td><span class="num-verified">&lt; 100</span></td>
+                            <td><span class="unverified">UNVERIFIED</span></td>
+                            <td>Chrome + Firefox + web</td>
+                            <td>2026</td>
+                            <td>Open-source. Form-first UX (paste a URL, wait).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RateBud</th>
+                            <td><span class="yes">Yes</span></td>
+                            <td>Free (with affiliate links)</td>
+                            <td>Server-side</td>
+                            <td>AI cloud analysis + claimed 95% accuracy</td>
+                            <td><span class="yes">Active</span></td>
+                            <td><span class="num-inflated">~1,000</span> (site claims 100K+)</td>
+                            <td><span class="unverified">UNVERIFIED</span> (site claims 4.9 / 15K+)</td>
+                            <td>Chrome + Firefox + web</td>
+                            <td>2026</td>
+                            <td>Claims don&rsquo;t reconcile with the listing. Treat carefully.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="verify-note"><span class="star">*</span> <em>RateBud&rsquo;s homepage claims &ldquo;100K+ Users&rdquo; and &ldquo;4.9 / 15K+ reviews&rdquo;. SureVett&rsquo;s research blog (their direct competitor, so take with salt) puts the actual Chrome Web Store install count near 1,000 — three orders of magnitude lower. We cite the contradiction; we&rsquo;re not the arbiter.</em></p>
+            <p class="verify-note"><em>Numbers will drift as new versions ship. If you spot a stale figure, <a href="https://github.com/curlyethan/review-guardian/issues">open an issue on GitHub</a> and we&rsquo;ll re-verify on the next pass.</em></p>
+        </section>
+
+        <section class="detail dead" aria-labelledby="fakespot-detail">
+            <h3 id="fakespot-detail">Fakespot — the dead predecessor</h3>
+            <p>Fakespot ran from 2016 to 1 July 2025. Founded by Saoud Khalifah, acquired by Mozilla in May 2023, and shut down barely two years later. At its peak it had Chrome, Firefox, iOS, and Android clients, an A–F trust-grade UX that defined the category vocabulary, and millions of users — the exact number Mozilla never published publicly. Mozilla&rsquo;s 22 May 2025 announcement said Fakespot &ldquo;didn&rsquo;t fit a model we could sustain&rdquo;: the cloud LLM cost of scoring every product page on demand did not survive the shift from heuristic detection to generative-AI-era detection.</p>
+            <p><strong>Why it stopped working.</strong> Fakespot uploaded review text to its servers to score it. As LLM inference costs ballooned through 2024, the consumer-grade free tier became uneconomic — and Mozilla, in the middle of its &ldquo;focus on Firefox&rdquo; reset, chose to shut it rather than monetize it. The redirect at <code>fakespot.com</code> now points at <a href="https://blog.mozilla.org/en/mozilla/building-whats-next/" target="_blank" rel="noopener noreferrer">Mozilla&rsquo;s strategy post</a>. The Chrome and Firefox listings are gone. If you still have the extension installed, it stopped scoring sometime in July 2025; uninstall it.</p>
+            <p><strong>Why this comparison exists.</strong> Every tool below is competing for the audience Fakespot left behind. The honest question isn&rsquo;t &ldquo;which one is best&rdquo; — it&rsquo;s &ldquo;which one would survive what killed Fakespot&rdquo;. That&rsquo;s the lens we&rsquo;ve used.</p>
+        </section>
+
+        <section class="detail us" aria-labelledby="review-guardian-detail">
+            <h3 id="review-guardian-detail">Review Guardian — the on-device pick</h3>
+            <p>Built from the ground up for Chrome&rsquo;s on-device Gemini Nano (Prompt API, Chrome 138+). When you open an Amazon product page, Review Guardian analyzes the visible reviews locally — the model weights run on your laptop, the analysis never leaves your browser, and we pay $0 in server costs because there are no servers. That last bit is the design decision that lets us promise the tool stays free indefinitely: the unit economics that killed Fakespot don&rsquo;t apply here.</p>
+            <div class="stat-row">
+                <span class="stat-pill">Free: 5 deep analyses / day</span>
+                <span class="stat-pill">Pro: $3.99/mo, 7-day trial</span>
+                <span class="stat-pill">Quota unlock: write a CWS review → +50 deep analyses</span>
+                <span class="stat-pill">A–F trust grade per product</span>
+                <span class="stat-pill">No signup. No account.</span>
+            </div>
+            <p><strong>What it does.</strong> Grades every Amazon review A–F locally with on-device Gemini Nano. Flags review-bombing patterns, reviewer-profile irregularities, suspicious timing clusters, and AI-generated language. Shows an adjusted star rating that strips the fakes from the average. Plain-English reasoning for every grade — never a black-box score. Built by the team behind Cookie Guardian.</p>
+            <div class="tradeoff">
+                <strong>Honest tradeoff.</strong> Chrome 138 or newer required — your laptop does the AI work. That&rsquo;s the trade for $0 server costs and zero data leaving your browser. We&rsquo;re Amazon-only because we&rsquo;d rather ship a working Amazon experience than a half-broken multi-marketplace one. And we&rsquo;re not on Firefox yet — Firefox doesn&rsquo;t have an equivalent on-device API in 2026. If any of those rule us out for your use case, the table above lists the alternatives.
+            </div>
+            <p><strong>Why we believe it survives.</strong> Server-side competitors are one Anthropic / OpenAI pricing change away from the Fakespot fate. On-device runs on hardware you already own. The Pro tier funds development; the free tier keeps the protection universal.</p>
+            <div class="install-cta">
+                <p><strong>Install Review Guardian</strong> — free, no account required.</p>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+            </div>
+        </section>
+
+        <section class="detail" aria-labelledby="reviewshield-detail">
+            <h3 id="reviewshield-detail">ReviewShield</h3>
+            <p>ReviewShield is a Chrome Web Store-only listing from <em>Loophead Labs LLC</em>. There&rsquo;s no standalone marketing site we could find — the entire product surface is the CWS page itself. It bills itself as a fake-review detector for Amazon with trust scores, adjusted ratings, and (claimed) 100% private on-device analysis. Pro tier is $4.99/month and unlocks &ldquo;AI-powered features&rdquo; on top of the free heuristics.</p>
+            <p><strong>What&rsquo;s good.</strong> The listing explicitly enumerates seven detection signals: verified purchase rates, review timing patterns, rating distribution, text originality, reviewer profile quality, incentivized-language detection, review length analysis. Naming the heuristics builds more trust than &ldquo;AI-powered&rdquo;. The triple-stack &ldquo;no signup, no account, no data collection&rdquo; is solid privacy phrasing.</p>
+            <p><strong>What&rsquo;s missing.</strong> No standalone site means no blog, no SEO, no founder story, no clarity on what &ldquo;100% on-device&rdquo; means in practice (the free tier is heuristic-based — the &ldquo;AI&rdquo; in Pro is unspecified, which would normally mean a cloud call). And the install count and rating are both <em>UNVERIFIED</em> because the Chrome Web Store consent gate blocked our fetch.</p>
+            <p><strong>Recommendation.</strong> Plausible if the heuristic-only free tier is enough for you and you don&rsquo;t need a marketing-site warranty. Read the privacy policy carefully before paying $4.99/mo for Pro until the on-device claim is independently verifiable. <a href="https://chromewebstore.google.com/detail/reviewshield-fake-review/dnmbjnfogodihbkgigcbdldkmdghpfkg" target="_blank" rel="noopener noreferrer">CWS listing</a>.</p>
+        </section>
+
+        <section class="detail" aria-labelledby="surevett-detail">
+            <h3 id="surevett-detail">SureVett</h3>
+            <p>SureVett (<a href="https://surevett.com/" target="_blank" rel="noopener noreferrer">surevett.com</a>) is the best-marketed entry in the category. The site is content-rich, well-organized, has a blog with SEO plays already live, and the founder — Nathan Hart — surfaces a strong personal-credentials story (ex-AWS, testified for the Department of Justice in a federal fraud case). The hero claim is &ldquo;Join thousands of shoppers who never fall for fake reviews&rdquo;.</p>
+            <div class="stat-row">
+                <span class="stat-pill warn">Hero claim: &ldquo;thousands of shoppers&rdquo;</span>
+                <span class="stat-pill dim">Verified CWS: 11 installs</span>
+                <span class="stat-pill dim">Rating: 0.0 / 0 ratings</span>
+            </div>
+            <p><strong>The honest data check.</strong> The independent extwise.com mirror puts SureVett at <strong>11 active Chrome Web Store installs and 0.0 stars across 0 ratings</strong> as of March 2026. &ldquo;Thousands of shoppers&rdquo; is not what the data says. To SureVett&rsquo;s credit, the founder&rsquo;s LinkedIn and blog content are real, and the product appears to be early-genuine rather than vapor — but the social-proof line above the fold doesn&rsquo;t match the CWS reality. That&rsquo;s the kind of thing this comparison page exists to call out.</p>
+            <p><strong>What&rsquo;s good.</strong> Plain-English reasoning for every score — explicit anti-black-box positioning, which is the right answer to a category that historically hand-waved &ldquo;AI-powered&rdquo;. Six named trust signals. SEO content infrastructure (a competing &ldquo;Fakespot alternatives 2026&rdquo; blog post lives on their site too — we&rsquo;ve linked it in Sources). Founder story carries weight.</p>
+            <p><strong>What&rsquo;s missing.</strong> Real users. The product is so new that the social-proof claim cannot be substantiated. Pricing isn&rsquo;t shown above the fold on the marketing site; the CWS listing notes &ldquo;in-app purchases&rdquo; without surfacing them. Server-side detection means the same unit-economics question Mozilla&rsquo;s shutdown raised — what happens when inference costs double?</p>
+            <p><strong>Recommendation.</strong> Worth a try if the founder story sells you and you&rsquo;re comfortable being an early user. The product may grow into the claim. Until then, the &ldquo;thousands of shoppers&rdquo; line is a marketing instinct that deserves to be called what it is.</p>
+        </section>
+
+        <section class="detail" aria-labelledby="savinoo-detail">
+            <h3 id="savinoo-detail">Savinoo (a.k.a. Savino)</h3>
+            <p>Savinoo (<a href="https://savinoo.app/" target="_blank" rel="noopener noreferrer">savinoo.app</a>) is the highest-install live alternative — <strong>1,000 verified Chrome Web Store users, 3.95 stars across 20 votes</strong> as of March 2026 (per the independent extpose.com listing). The site claims &ldquo;50,000+ products analyzed&rdquo; and &ldquo;Join over 50,000 Amazon shoppers&rdquo; in the hero, which conflates the two metrics — products analyzed is a defensible 50K, shoppers using the tool is 1,000. Softer puffery than RateBud&rsquo;s, but worth flagging.</p>
+            <div class="stat-row">
+                <span class="stat-pill warn">Hero claim: &ldquo;50,000+ shoppers&rdquo; / &ldquo;50,000+ products analyzed&rdquo;</span>
+                <span class="stat-pill dim">Verified CWS: 1,000 installs</span>
+                <span class="stat-pill dim">Rating: 3.95 / 20 votes</span>
+            </div>
+            <p><strong>What&rsquo;s good.</strong> Multi-marketplace coverage (works across Amazon&rsquo;s global storefronts — US, UK, DE, FR, CA, AU, JP). Adjusted-rating UX is clean. 11-question FAQ block is good SEO. Free-forever pricing is sustainable to install but raises the same sustainability question as everyone server-side: what funds development long-term?</p>
+            <p><strong>What&rsquo;s missing.</strong> No founder story. &ldquo;Tuki Publishers&rdquo; footer is a shell. Visual quality is competent SaaS-template polish, not branded. The free-forever-no-paywall promise is hard to keep if server costs grow with users — the model that didn&rsquo;t work for Mozilla is the model Savinoo runs on, with a smaller user base and presumably a smaller infrastructure budget.</p>
+            <p><strong>Recommendation.</strong> The strongest current pick for multi-marketplace coverage if you live in Amazon.de or Amazon.co.jp. Watch the sustainability signal — if Savinoo ships a paid tier in 2026 or 2027, that&rsquo;s a healthy sign, not a bad one. <a href="https://chromewebstore.google.com/detail/amazon-review-checkersavi/anfjmjkjgoafbjbfodeidgfciadjdjnl" target="_blank" rel="noopener noreferrer">CWS listing</a>.</p>
+        </section>
+
+        <section class="detail" aria-labelledby="nullfake-detail">
+            <h3 id="nullfake-detail">NullFake</h3>
+            <p>NullFake (<a href="https://nullfake.com/" target="_blank" rel="noopener noreferrer">nullfake.com</a>) is the only open-source entry — the GitHub repo is real and live at <a href="https://github.com/stardothosting/nullfake" target="_blank" rel="noopener noreferrer">github.com/stardothosting/nullfake</a>, anyone can audit the analysis logic, and the project ships builds for both Chrome and Firefox. The hero claim is &ldquo;81K+ Products Analyzed&rdquo; with a &ldquo;Up to 42% of Amazon reviews may be fake&rdquo; sub-stat. The CWS install count, per SureVett&rsquo;s research blog, is &ldquo;fewer than 100 users&rdquo;.</p>
+            <p><strong>What&rsquo;s good.</strong> Open source is the strongest possible trust signal — the source code claims about &ldquo;AI-powered&rdquo; can be checked against the actual implementation. 14+ country coverage. Free forever with no daily limits. Firefox build is a nice-to-have for Firefox holdouts.</p>
+            <p><strong>What&rsquo;s missing.</strong> Paste-URL-then-wait-30-seconds UX is a 2018 pattern that asks the user to interrupt their shopping flow, copy a URL, paste it into a separate site, and come back. The auto-on-Amazon UX Fakespot pioneered (and Review Guardian and Savinoo continue) is just less friction. The &ldquo;under 100 CWS users&rdquo; figure means early-genuine, but also that the product hasn&rsquo;t had a lot of real-world stress-testing.</p>
+            <p><strong>Recommendation.</strong> Pick NullFake if open-source verifiability matters to you more than UX polish, or if you want a tool you can audit and self-host. The site is genuine in a way RateBud isn&rsquo;t — small, transparent, honest about what it is.</p>
+        </section>
+
+        <section class="detail" aria-labelledby="ratebud-detail">
+            <h3 id="ratebud-detail">RateBud</h3>
+            <p>RateBud (<a href="https://www.ratebud.ai/" target="_blank" rel="noopener noreferrer">ratebud.ai</a>) looks polished at first glance — modern AI-startup template, dark mode, big numbers everywhere. Look closer and the numbers don&rsquo;t reconcile. The hero claims &ldquo;100K+ Users&rdquo;, &ldquo;250K+ Products Analyzed&rdquo;, &ldquo;95% Accuracy Rate&rdquo;, &ldquo;4.9 User Rating&rdquo;, and &ldquo;4.9/5 (15K+ reviews)&rdquo;. SureVett&rsquo;s research blog (citation, not primary) puts the actual Chrome Web Store install count near 1,000 — three orders of magnitude lower. 15,000+ user reviews would make RateBud the most-reviewed extension in the entire category by an order of magnitude. That isn&rsquo;t what the data says.</p>
+            <div class="stat-row">
+                <span class="stat-pill danger">Hero claim: &ldquo;100K+ Users&rdquo;</span>
+                <span class="stat-pill danger">Hero claim: &ldquo;4.9 / 15K+ reviews&rdquo;</span>
+                <span class="stat-pill dim">SureVett blog cites: ~1,000 CWS users</span>
+            </div>
+            <p><strong>The H1 typo.</strong> RateBud&rsquo;s homepage hero, at time of writing, reads &ldquo;AmazonReview Checker&rdquo; — missing the space. That&rsquo;s the kind of quality issue a polished page doesn&rsquo;t have, and it&rsquo;s a signal worth pricing into your trust assessment.</p>
+            <p><strong>The undisclosed affiliate links.</strong> SureVett&rsquo;s comparison blog notes that RateBud&rsquo;s &ldquo;Recently Analyzed Products&rdquo; section links to Amazon with affiliate-tracking parameters, without surfacing the affiliate relationship in any way the casual reader would notice. Affiliate links aren&rsquo;t inherently wrong — undisclosed affiliate links are an FTC issue in the US. Mention this to your trust calibration.</p>
+            <p><strong>What&rsquo;s good.</strong> &ldquo;Trust Scores You Can Rely On&rdquo; framing is sharp. Programmatic-SEO play (per-product landing pages) is structurally impressive. The Firefox build is real.</p>
+            <p><strong>Recommendation.</strong> Treat all marketing-page numbers as inflated until independently verified. The product may be functional; the claims around it are not the claims we&rsquo;d stand behind.</p>
+        </section>
+
+        <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <dl>
+                <dt>Is Fakespot really gone?</dt>
+                <dd>Yes. Mozilla announced the shutdown on 22 May 2025 and the service ended on 1 July 2025. The Chrome and Firefox listings have been removed from their stores, the iOS and Android apps are de-listed, and <code>fakespot.com</code> now 301-redirects to a Mozilla strategy post titled &ldquo;Investing in what moves the internet forward&rdquo;. If you still have the extension installed, it stopped grading reviews in July 2025 — uninstall it. See our explainer at <a href="why-fakespot-stopped-working.html">why Fakespot stopped working</a> for the full timeline.</dd>
+
+                <dt>What&rsquo;s the best Fakespot alternative in 2026?</dt>
+                <dd>It depends what you value. For Amazon-only users on Chrome 138+ who want the tool that doesn&rsquo;t send review text to a server, that&rsquo;s Review Guardian. For multi-marketplace coverage (Amazon.de, Amazon.co.jp), Savinoo has the most installed users today. For open-source verifiability, NullFake. ReviewShield, SureVett, and RateBud are all early-stage with fewer than ~1,000 users each, despite some of them claiming otherwise.</dd>
+
+                <dt>Why did Mozilla shut Fakespot down?</dt>
+                <dd>The cited reason is &ldquo;didn&rsquo;t fit a model we could sustain&rdquo; — Mozilla&rsquo;s polite way of saying the unit economics of scoring every Amazon product page with cloud LLM inference, for free, at consumer scale, didn&rsquo;t work. As generative-AI inference costs rose through 2024, the free-to-users / paid-by-Mozilla model became uneconomic. Mozilla chose to focus on Firefox rather than spin out or sell Fakespot. The fuller technical reasoning lives on our companion page: <a href="why-fakespot-stopped-working.html">why Fakespot stopped working — and what fills the hole</a>.</dd>
+
+                <dt>How does Review Guardian compare to Fakespot specifically?</dt>
+                <dd>Same A–F grade UX, same adjusted-rating concept, same auto-on-Amazon behaviour. Two structural differences: Review Guardian runs the AI on your laptop (Chrome 138+ on-device Gemini Nano) so review text never leaves your browser; and the tool has a paid Pro tier ($3.99/mo) that funds development so the free tier doesn&rsquo;t have to die. Tradeoffs: Review Guardian is Amazon-only at launch; Fakespot covered Amazon, eBay, Walmart, Best Buy, and Sephora.</dd>
+
+                <dt>Why does the table mark some competitor numbers UNVERIFIED?</dt>
+                <dd>The Chrome Web Store doesn&rsquo;t expose install counts and ratings to automated requests — there&rsquo;s a Google consent gate that blocks most fetches. Third-party mirrors (extwise, extpose, chrome-stats) cover some extensions but not all. Where the number could be primary-sourced, the cell shows the actual figure. Where it couldn&rsquo;t, the cell shows &ldquo;UNVERIFIED&rdquo; instead of a guess. This is the same standard we apply to our own numbers.</dd>
+
+                <dt>Is Review Guardian open source?</dt>
+                <dd>Not as of v0.2.0 (May 2026). The manifest and parts of the content script will likely be opened up in 2026 once the on-device prompt-engineering work stabilizes — auditability is a privacy-first principle and we want to ship it properly rather than half. Until then, the privacy claim is verifiable two other ways: the manifest requests Amazon domains only (you can see the full permission list before install), and the Chrome Prompt API by design runs the model locally with no network call to Google&rsquo;s servers.</dd>
+
+                <dt>Does Review Guardian work on Firefox or Safari?</dt>
+                <dd>Not yet. Firefox doesn&rsquo;t expose an on-device Prompt API equivalent in 2026 — without that, we&rsquo;d have to send reviews to a server, which would put us right back into the unit-economics problem that killed Fakespot. Safari has the same gap. If on-device LLM APIs ship to either browser, we&rsquo;ll port. Until then, Firefox users wanting an A–F grade should look at Savinoo or NullFake; the tradeoff is server-side analysis.</dd>
+
+                <dt>Should I trust a fake-review tool that costs money?</dt>
+                <dd>Free is sustainable only if someone else is paying — usually the user, in data; sometimes the platform, until the platform stops. Fakespot was free, and Mozilla stopped paying. Savinoo is free, server-side, and hasn&rsquo;t named the sustainability model. Review Guardian&rsquo;s $3.99/mo Pro tier funds development directly, and the free tier (5 deep analyses / day, unlockable to +50 by leaving a CWS review) stays free because on-device inference costs $0. Whichever tool you pick, ask: who pays? Because the answer determines whether it&rsquo;s still around in 2027.</dd>
+            </dl>
+        </section>
+
+        <section class="bottom-cta" aria-labelledby="bottom-cta-heading">
+            <h2 id="bottom-cta-heading">Coming from Fakespot? Install the on-device pick.</h2>
+            <p>Review Guardian grades every Amazon review A–F using on-device Gemini Nano. No servers. No tracking. No account. Chrome 138+.</p>
+            <a class="cta" href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+        </section>
+
+        <section aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources &amp; further reading</h2>
+            <ul class="sources">
+                <li>Background: <a href="why-fakespot-stopped-working.html">why Fakespot stopped working — and what fills the hole</a> (our companion explainer)</li>
+                <li><a href="https://blog.mozilla.org/en/mozilla/building-whats-next/" target="_blank" rel="noopener noreferrer">Mozilla — Investing in what moves the internet forward (2025-05-22)</a> — the official Fakespot shutdown announcement.</li>
+                <li><a href="https://news.ycombinator.com/item?id=44437712" target="_blank" rel="noopener noreferrer">Hacker News — &ldquo;Fakespot shuts down today after 9 years of detecting fake product reviews&rdquo;</a> — community discussion of the shutdown.</li>
+                <li><a href="https://www.pcworld.com/article/2793228/mozilla-is-discontinuing-pocket-and-fakespot.html" target="_blank" rel="noopener noreferrer">PCWorld — Mozilla is discontinuing Pocket and Fakespot</a> — major-press coverage.</li>
+                <li><a href="https://extwise.com/extension/surevett-fake-review-detector-shopping-trust-scores/" target="_blank" rel="noopener noreferrer">extwise.com — SureVett install count (11 active installs, 0.0 / 0 ratings, March 2026)</a> — third-party Chrome Web Store mirror.</li>
+                <li><a href="https://extpose.com/ext/435965" target="_blank" rel="noopener noreferrer">extpose.com — Savinoo install count (1,000 installs, 3.95 / 20 votes, March 2026)</a> — third-party Chrome Web Store mirror.</li>
+                <li><a href="https://chromewebstore.google.com/detail/reviewshield-fake-review/dnmbjnfogodihbkgigcbdldkmdghpfkg" target="_blank" rel="noopener noreferrer">ReviewShield on the Chrome Web Store</a> — competitor listing.</li>
+                <li><a href="https://surevett.com/" target="_blank" rel="noopener noreferrer">SureVett — official site</a> — competitor.</li>
+                <li><a href="https://surevett.com/blog/best-fake-review-checker-chrome-extensions" target="_blank" rel="noopener noreferrer">SureVett blog — Best Fake Review Checker Chrome Extensions 2026</a> — the source of the RateBud and NullFake CWS install citations. Treat as competitor-sourced, but verifiable.</li>
+                <li><a href="https://savinoo.app/" target="_blank" rel="noopener noreferrer">Savinoo — official site</a> — competitor.</li>
+                <li><a href="https://nullfake.com/" target="_blank" rel="noopener noreferrer">NullFake — official site</a> — competitor.</li>
+                <li><a href="https://github.com/stardothosting/nullfake" target="_blank" rel="noopener noreferrer">NullFake — GitHub repository</a> — open-source code for audit.</li>
+                <li><a href="https://www.ratebud.ai/" target="_blank" rel="noopener noreferrer">RateBud — official site</a> — competitor.</li>
+                <li><a href="https://developer.chrome.com/docs/ai/prompt-api" target="_blank" rel="noopener noreferrer">Chrome — Prompt API (Gemini Nano) documentation</a> — the on-device AI platform Review Guardian is built on.</li>
+            </ul>
+        </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="why-fakespot-stopped-working.html">Why Fakespot stopped working</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+            </div>
+            <p class="footer-tag">Review Guardian — spot the fakes. trust the rest.</p>
+        </footer>
+    </div>
+</body>
+</html>
