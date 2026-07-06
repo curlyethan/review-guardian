@@ -547,11 +547,11 @@ Per page cost (mid-tier model):
 
             <h3>3. On-device AI extensions — the new architecture</h3>
             <p><a href="index.html">Review Guardian</a> is the first MV3 Chrome extension purpose-built on the Chrome 138 Prompt API for Amazon review checking. The architecture is exactly the one Fakespot couldn't afford and Mozilla couldn't ship: AI runs on the user's laptop, no review text leaves the browser, no server processes any data on the developer's behalf. Marginal cost: $0. Privacy posture: zero data collection, zero analytics, zero remote servers.</p>
-            <p>The detection runs in two passes. The fast pass is pure heuristics — verified-purchase ratio, time-clustering, reviewer history, rating distribution skew — producing an A–F trust grade on every product page in milliseconds, with no model inference required. The deep-analyse pass invokes Gemini Nano on a sample of reviews, looking for the language patterns generated text tends to exhibit, and adjusts the heuristic grade up or down. The free tier gets five deep-analyses per day, which mirrors realistic shopping cadence; the Pro tier ($3.99/month with a 7-day free trial) removes the cap.</p>
+            <p>The detection runs in two passes. The fast pass is pure heuristics — verified-purchase ratio, time-clustering, reviewer history, rating distribution skew — producing an A–F trust grade on every product page in milliseconds, with no model inference required. The deep-analyse pass invokes Gemini Nano on a sample of reviews, looking for the language patterns generated text tends to exhibit, and adjusts the heuristic grade up or down. Both passes are free and unlimited for everyone — with no server bill to cover, there's no cap to sell.</p>
             <p>This is the architecture Fakespot would have shipped if it had been founded in 2026 instead of 2016. The economic constraint Mozilla wrote about — the inability to sustain the model — is the constraint Review Guardian was designed around from day one.</p>
 
             <div class="cta-row">
-                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" class="cta cta-primary">Add to Chrome — Free</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl" class="cta cta-primary">Add to Chrome — Free</a>
                 <a href="fakespot-alternatives-2026.html" class="cta cta-secondary">See the full comparison →</a>
             </div>
         </section>
@@ -624,7 +624,7 @@ Per page cost (mid-tier model):
                 <a href="index.html">Home</a>
                 <a href="fakespot-alternatives-2026.html">Alternatives</a>
                 <a href="privacy.html">Privacy Policy</a>
-                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID">Chrome Web Store</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl">Chrome Web Store</a>
             </div>
             <p>review guardian — spot the fakes. trust the rest.</p>
         </footer>

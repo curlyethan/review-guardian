@@ -582,7 +582,7 @@
         "url": "https://curlyethan.github.io/review-guardian/",
         "logo": "https://curlyethan.github.io/review-guardian/icons/icon128.png",
         "sameAs": [
-            "https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID"
+            "https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl"
         ]
     }
     </script>
@@ -639,7 +639,7 @@
                         <tr class="highlight">
                             <th scope="row">Review Guardian</th>
                             <td><span class="yes">Yes</span></td>
-                            <td>Free (5 deep / day) + Pro $3.99/mo, 7-day trial</td>
+                            <td>Free — all features, no account</td>
                             <td><span class="yes">On-device</span></td>
                             <td>On-device Gemini Nano (Chrome Prompt API)</td>
                             <td><span class="yes">Active</span> — v0.2.0 May 2026</td>
@@ -732,9 +732,8 @@
             <h3 id="review-guardian-detail">Review Guardian — the on-device pick</h3>
             <p>Built from the ground up for Chrome&rsquo;s on-device Gemini Nano (Prompt API, Chrome 138+). When you open an Amazon product page, Review Guardian analyzes the visible reviews locally — the model weights run on your laptop, the analysis never leaves your browser, and we pay $0 in server costs because there are no servers. That last bit is the design decision that lets us promise the tool stays free indefinitely: the unit economics that killed Fakespot don&rsquo;t apply here.</p>
             <div class="stat-row">
-                <span class="stat-pill">Free: 5 deep analyses / day</span>
-                <span class="stat-pill">Pro: $3.99/mo, 7-day trial</span>
-                <span class="stat-pill">Quota unlock: write a CWS review → +50 deep analyses</span>
+                <span class="stat-pill">100% free — no paywall</span>
+                <span class="stat-pill">Unlimited Deep Analyze</span>
                 <span class="stat-pill">A–F trust grade per product</span>
                 <span class="stat-pill">No signup. No account.</span>
             </div>
@@ -742,10 +741,10 @@
             <div class="tradeoff">
                 <strong>Honest tradeoff.</strong> Chrome 138 or newer required — your laptop does the AI work. That&rsquo;s the trade for $0 server costs and zero data leaving your browser. We&rsquo;re Amazon-only because we&rsquo;d rather ship a working Amazon experience than a half-broken multi-marketplace one. And we&rsquo;re not on Firefox yet — Firefox doesn&rsquo;t have an equivalent on-device API in 2026. If any of those rule us out for your use case, the table above lists the alternatives.
             </div>
-            <p><strong>Why we believe it survives.</strong> Server-side competitors are one Anthropic / OpenAI pricing change away from the Fakespot fate. On-device runs on hardware you already own. The Pro tier funds development; the free tier keeps the protection universal.</p>
+            <p><strong>Why we believe it survives.</strong> Server-side competitors are one Anthropic / OpenAI pricing change away from the Fakespot fate. On-device runs on hardware you already own — near-zero running costs, so the tool stays free and the protection stays universal.</p>
             <div class="install-cta">
                 <p><strong>Install Review Guardian</strong> — free, no account required.</p>
-                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
             </div>
         </section>
 
@@ -819,7 +818,7 @@
                 <dd>The cited reason is &ldquo;didn&rsquo;t fit a model we could sustain&rdquo; — Mozilla&rsquo;s polite way of saying the unit economics of scoring every Amazon product page with cloud LLM inference, for free, at consumer scale, didn&rsquo;t work. As generative-AI inference costs rose through 2024, the free-to-users / paid-by-Mozilla model became uneconomic. Mozilla chose to focus on Firefox rather than spin out or sell Fakespot. The fuller technical reasoning lives on our companion page: <a href="why-fakespot-stopped-working.html">why Fakespot stopped working — and what fills the hole</a>.</dd>
 
                 <dt>How does Review Guardian compare to Fakespot specifically?</dt>
-                <dd>Same A–F grade UX, same adjusted-rating concept, same auto-on-Amazon behaviour. Two structural differences: Review Guardian runs the AI on your laptop (Chrome 138+ on-device Gemini Nano) so review text never leaves your browser; and the tool has a paid Pro tier ($3.99/mo) that funds development so the free tier doesn&rsquo;t have to die. Tradeoffs: Review Guardian is Amazon-only at launch; Fakespot covered Amazon, eBay, Walmart, Best Buy, and Sephora.</dd>
+                <dd>Same A–F grade UX, same adjusted-rating concept, same auto-on-Amazon behaviour. Two structural differences: Review Guardian runs the AI on your laptop (Chrome 138+ on-device Gemini Nano) so review text never leaves your browser; and because on-device inference costs nothing to serve, every feature is free. Tradeoffs: Review Guardian is Amazon-only at launch; Fakespot covered Amazon, eBay, Walmart, Best Buy, and Sephora.</dd>
 
                 <dt>Why does the table mark some competitor numbers UNVERIFIED?</dt>
                 <dd>The Chrome Web Store doesn&rsquo;t expose install counts and ratings to automated requests — there&rsquo;s a Google consent gate that blocks most fetches. Third-party mirrors (extwise, extpose, chrome-stats) cover some extensions but not all. Where the number could be primary-sourced, the cell shows the actual figure. Where it couldn&rsquo;t, the cell shows &ldquo;UNVERIFIED&rdquo; instead of a guess. This is the same standard we apply to our own numbers.</dd>
@@ -831,14 +830,14 @@
                 <dd>Not yet. Firefox doesn&rsquo;t expose an on-device Prompt API equivalent in 2026 — without that, we&rsquo;d have to send reviews to a server, which would put us right back into the unit-economics problem that killed Fakespot. Safari has the same gap. If on-device LLM APIs ship to either browser, we&rsquo;ll port. Until then, Firefox users wanting an A–F grade should look at Savinoo or NullFake; the tradeoff is server-side analysis.</dd>
 
                 <dt>Should I trust a fake-review tool that costs money?</dt>
-                <dd>Free is sustainable only if someone else is paying — usually the user, in data; sometimes the platform, until the platform stops. Fakespot was free, and Mozilla stopped paying. Savinoo is free, server-side, and hasn&rsquo;t named the sustainability model. Review Guardian&rsquo;s $3.99/mo Pro tier funds development directly, and the free tier (5 deep analyses / day, unlockable to +50 by leaving a CWS review) stays free because on-device inference costs $0. Whichever tool you pick, ask: who pays? Because the answer determines whether it&rsquo;s still around in 2027.</dd>
+                <dd>Free is sustainable only if someone else is paying — usually the user, in data; sometimes the platform, until the platform stops. Fakespot was free, and Mozilla stopped paying. Savinoo is free, server-side, and hasn&rsquo;t named the sustainability model. Review Guardian stays free — every feature, for everyone — because on-device inference costs $0: there is no per-user server bill for anyone to have to cover. Whichever tool you pick, ask: who pays? Because the answer determines whether it&rsquo;s still around in 2027.</dd>
             </dl>
         </section>
 
         <section class="bottom-cta" aria-labelledby="bottom-cta-heading">
             <h2 id="bottom-cta-heading">Coming from Fakespot? Install the on-device pick.</h2>
             <p>Review Guardian grades every Amazon review A–F using on-device Gemini Nano. No servers. No tracking. No account. Chrome 138+.</p>
-            <a class="cta" href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+            <a class="cta" href="https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
         </section>
 
         <section aria-labelledby="sources-heading">
@@ -867,7 +866,7 @@
                 <a href="index.html">Home</a>
                 <a href="why-fakespot-stopped-working.html">Why Fakespot stopped working</a>
                 <a href="privacy.html">Privacy Policy</a>
-                <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+                <a href="https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
             </div>
             <p class="footer-tag">Review Guardian — spot the fakes. trust the rest.</p>
         </footer>

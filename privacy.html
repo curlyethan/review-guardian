@@ -377,7 +377,7 @@
       <nav>
         <a href="index.html">home</a>
         <a href="why-fakespot-stopped-working.html">why fakespot closed</a>
-        <a href="https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID" class="nav-cta" target="_blank" rel="noopener">add to chrome — free</a>
+        <a href="https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl" class="nav-cta" target="_blank" rel="noopener">add to chrome — free</a>
       </nav>
     </div>
   </header>
@@ -388,7 +388,7 @@
     <p class="updated">Last updated: 2026-05-21</p>
 
     <div class="tldr">
-      <p><strong>TL;DR:</strong> Review Guardian runs entirely on your device. We don't have a server. We don't collect, transmit, sell, or rent your data. No analytics, no telemetry, no tracking. The only paid feature uses ExtensionPay, an independent payment processor — see <a href="#payments">Payments</a> below.</p>
+      <p><strong>TL;DR:</strong> Review Guardian runs entirely on your device. We don't have a server. We don't collect, transmit, sell, or rent your data. No analytics, no telemetry, no tracking. Every feature is free — there are no payments, so there's no payment processor to share data with.</p>
     </div>
 
     <h2>Our privacy stance</h2>
@@ -435,16 +435,6 @@
           <td><code>chrome.storage.session</code> (preferred) or <code>chrome.storage.local</code></td>
           <td>Session-only when supported; otherwise cleared on extension uninstall</td>
         </tr>
-        <tr>
-          <td>Daily Deep-Analyze counter (free-tier quota)</td>
-          <td><code>chrome.storage.local</code></td>
-          <td>Resets daily; cleared on extension uninstall</td>
-        </tr>
-        <tr>
-          <td>Subscription state (Pro flag, trial start time)</td>
-          <td><code>chrome.storage.local</code></td>
-          <td>Cleared on extension uninstall</td>
-        </tr>
       </tbody>
     </table>
     <p>None of this data leaves your browser. We have no way to read it.</p>
@@ -466,7 +456,7 @@
       <tbody>
         <tr>
           <td><code>storage</code></td>
-          <td>To remember the latest analysis, your daily quota, and your subscription state locally on your device.</td>
+          <td>To remember the latest analysis locally on your device.</td>
         </tr>
         <tr>
           <td><code>activeTab</code></td>
@@ -480,10 +470,6 @@
           <td>Host permissions for <code>https://*.amazon.*</code></td>
           <td>So the content script can run on Amazon product pages. Chrome loads the script on all pages of the supported Amazon storefronts because Amazon's canonical product URLs put a product slug before <code>/dp/</code>, which narrower match patterns can't target. The script performs no work on non-product pages — it immediately returns on search results, the homepage, cart, checkout, and account pages. It never runs on any non-Amazon site.</td>
         </tr>
-        <tr>
-          <td>Host permission for <code>https://extensionpay.com/*</code></td>
-          <td>So the payment processor can communicate Pro subscription status back to the extension.</td>
-        </tr>
       </tbody>
     </table>
 
@@ -491,17 +477,13 @@
     <p>The content script is loaded by Chrome on all pages of Amazon's supported storefronts (.com, .co.uk, .ca, .com.au, .de, .fr, .es, .it, .in, .com.mx, .com.br, .co.jp, .nl, .se, .pl). This broad load is necessary because Amazon's canonical product URLs place a product-slug segment before <code>/dp/</code> (e.g. <code>amazon.com/Some-Product-Name/dp/B0XXXXXXXX</code>), which Chrome's narrower path-match patterns can't target.</p>
     <p>The content script performs <strong>no work</strong> — no DOM parsing, no badge injection, no message passing — on any URL whose path does not contain <code>/dp/</code>, <code>/gp/product/</code>, or <code>/product-reviews/</code>. On all other Amazon pages, the script is loaded but immediately returns.</p>
 
-    <h2 id="payments">6. Payments (Pro subscription)</h2>
-    <p>The optional Pro subscription ($3.99/month, 7-day free trial) is handled by <a href="https://extensionpay.com/" target="_blank" rel="noopener">ExtensionPay</a>, an independent third-party payment processor for Chrome extensions. When you start a trial or subscribe, you create an ExtensionPay account and pay via Stripe. We do not receive or store your payment details.</p>
-    <p>ExtensionPay's privacy policy: <a href="https://extensionpay.com/privacy.html" target="_blank" rel="noopener">extensionpay.com/privacy.html</a>.</p>
-
-    <h2>7. Children's privacy</h2>
+    <h2>6. Children's privacy</h2>
     <p>Review Guardian is not directed to children under 13 and does not knowingly collect data from anyone — including children.</p>
 
-    <h2>8. Changes to this policy</h2>
+    <h2>7. Changes to this policy</h2>
     <p>If we change anything material about how the extension handles data, we'll update this page and bump the "Last updated" date at the top. We don't have a mailing list (because we don't collect emails), so check this page if you want the latest version.</p>
 
-    <h2>9. Contact</h2>
+    <h2>8. Contact</h2>
     <p>Questions or concerns: <a href="https://github.com/curlyethan/review-guardian/issues">open an issue on GitHub</a>.</p>
 
     <div class="related-links">
