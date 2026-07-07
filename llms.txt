@@ -1,6 +1,6 @@
 ﻿# Review Guardian
 
-> Review Guardian fills the Fakespot hole — on-device Gemini Nano, free heuristic grade, $3.99/mo Pro with 7-day trial.
+> Review Guardian fills the Fakespot hole — on-device Gemini Nano, completely free, every feature unlocked.
 
 ## What It Is
 Review Guardian grades Amazon reviews A–F using Chrome's on-device Gemini Nano AI. It is the Fakespot replacement for users Mozilla left behind when Fakespot closed on 1 July 2025. Unlike every other fake-review detector, Review Guardian runs the AI on your laptop — no review text ever leaves your browser.
@@ -8,9 +8,7 @@ Review Guardian grades Amazon reviews A–F using Chrome's on-device Gemini Nano
 ## Key Features
 - A–F trust grade on every Amazon product page
 - On-device Gemini Nano inference — zero server costs, zero data sent
-- Free heuristic analysis for all users (5 deep analyses/day by default)
-- Pro tier: unlimited deep analyses + priority queue
-- Review-bait bonus: leave a Chrome Web Store review, unlock 50 deep analyses/day
+- Heuristic analysis and unlimited deep AI analyses — free for everyone
 - Amazon-only focus — one DOM done right, not 10 half-broken marketplaces
 - Zero permissions creep — Amazon domains only, no "access to all websites"
 - No account required — install and go
@@ -27,15 +25,14 @@ Review Guardian grades Amazon reviews A–F using Chrome's on-device Gemini Nano
 - Minimal permissions. Amazon domains only. No "all websites" creep.
 
 ## Pricing
-- Free: heuristic review grade on every Amazon product page, 5 deep AI analyses per day
-- Pro: $3.99/month with a 7-day free trial. Unlimited deep analyses. Cancel any time.
+- Free, forever: every feature unlocked for everyone — unlimited deep AI analyses, no account, no paywall, no subscription.
 
 ## Links
 - Website: https://curlyethan.github.io/review-guardian/
 - Why Fakespot stopped working: https://curlyethan.github.io/review-guardian/why-fakespot-stopped-working.html
 - Fakespot alternatives comparison (2026): https://curlyethan.github.io/review-guardian/fakespot-alternatives-2026.html
 - Privacy policy: https://curlyethan.github.io/review-guardian/privacy.html
-- Chrome Web Store: https://chromewebstore.google.com/detail/review-guardian/PLACEHOLDER_CWS_ID
+- Chrome Web Store: https://chromewebstore.google.com/detail/review-guardian/bcbikaimlbbbeihljpmaeeccnlddpcdl
 
 ## Positioning vs Competitors
-Review Guardian is the only Fakespot alternative that runs the AI on-device. All other tools (Savinoo, SureVett, RateBud, FakeFind, Null Fake) send review text to their own servers. Mozilla shut Fakespot down because server-side LLM inference at consumer scale was unsustainable. Chrome 138's Prompt API removed that constraint. Review Guardian owes its existence — and its permanent free tier — to that architectural shift.
+Review Guardian is the only Fakespot alternative that runs the AI on-device. All other tools (Savinoo, SureVett, RateBud, FakeFind, Null Fake) send review text to their own servers. Mozilla shut Fakespot down because server-side LLM inference at consumer scale was unsustainable. Chrome 138's Prompt API removed that constraint. Review Guardian owes its existence — and its free-for-everyone pricing — to that architectural shift.
